@@ -54,7 +54,7 @@ with sync_playwright() as p:
     page.get_by_text("开始今日复习").click()
     page.wait_for_timeout(700)
     check("小卡直接显示知识点（无翻面提示）", page.get_by_text("点击翻面看答案").count() == 0)
-    check("显示左右评分图例", page.get_by_text("已经会了").count() > 0 and page.get_by_text("需要复习").count() > 0)
+    check("显示认识/不认识图例", page.get_by_text("认识", exact=True).count() > 0 and page.get_by_text("不认识").count() > 0)
 
     # 右滑 = 需要复习
     r0, r1 = swipe_and_wait(page, 180)

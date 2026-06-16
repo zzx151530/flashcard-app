@@ -52,7 +52,7 @@ export interface Card {
   // ---- 增补可选字段（全部向后兼容，Part 3 生成侧产出） ----
   /** 例句（双向卡共享同一知识点） */
   example?: string
-  /** “写出来”模式比对答案；缺省回退普通翻面卡 */
+  /** 预留：可作答案比对（当前知识点卡不使用） */
   answerKey?: string
   /** 代码语言，如 'python' */
   lang?: string

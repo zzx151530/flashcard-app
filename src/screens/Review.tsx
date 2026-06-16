@@ -20,9 +20,9 @@ import ImageOcclusion from '../components/ImageOcclusion'
 const THRESH = 110
 const isEnglish = (m: CardMeta) => m.deckId.startsWith('english')
 
-// 左滑 = 我已经会了（Easy，推远）；右滑 = 需要安排复习（Good，进入 FSRS 调度）
+// 左滑 = 认识（Easy，推远）；右滑 = 不认识（Again，尽快再学）
 const RATING_LEFT = Rating.Easy
-const RATING_RIGHT = Rating.Good
+const RATING_RIGHT = Rating.Again
 
 export default function Review() {
   const nav = useNavigate()
@@ -157,96 +157,93 @@ export default function Review() {
         </div>
       </div>
 
-      {/* 卡片舞台 */}
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden px-[30px]">
+      {/* 卡片舞台：大卡撑满屏幕 */}
+      <div className="relative flex flex-1 overflow-hidden px-4 pb-2 pt-1">
         {done ? (
-          <Completion onMore={moreNew} onHome={() => nav('/')} showMore={!isCustom} />
+          <div className="flex w-full items-center justify-center">
+            <Completion onMore={moreNew} onHome={() => nav('/')} showMore={!isCustom} />
+          </div>
         ) : (
-          <>
-            <div className="pointer-events-none absolute h-[440px] w-[300px] translate-y-[26px] scale-[0.92] rounded-xl border border-border bg-surface shadow-soft" />
-            <div className="pointer-events-none absolute h-[444px] w-[312px] translate-y-[13px] scale-[0.96] rounded-xl border border-border bg-surface shadow-soft" />
-
-            <motion.div
-              key={queue[pos]}
-              className="relative h-[458px] w-[324px] max-w-full cursor-grab active:cursor-grabbing"
-              style={{ x, rotate, opacity: cardOpacity, touchAction: 'pan-y' }}
-              drag="x"
-              dragMomentum={false}
-              dragElastic={0.5}
-              onDrag={onDragMove}
-              onDragEnd={onDragEnd}
-              onTap={() => {
-                if (isImage) setRevealed((r) => !r)
-              }}
-            >
-              <div className="flex h-full w-full flex-col rounded-xl border border-border bg-surface p-[22px] shadow-float">
-                <div className="flex items-start justify-between gap-2">
-                  <CardTag tag={meta!.tag} leech={leech} />
-                </div>
-
-                {/* 知识点内容（纵向可滚动） */}
-                <div className="mt-3 flex-1 overflow-y-auto no-scrollbar">
-                  <div className="text-[21px] font-bold leading-[1.45] -tracking-[0.01em] text-text1">
-                    {card!.front}
-                  </div>
-
-                  {card!.back && (
-                    <div className="mt-3 text-[19px] font-extrabold leading-[1.4] -tracking-[0.01em] text-primary">
-                      {card!.back}
-                    </div>
-                  )}
-
-                  {card!.example && (
-                    <div className="mt-2 flex items-start gap-2">
-                      <span className="text-[14px] italic leading-[1.5] text-text2">
-                        {card!.example}
-                      </span>
-                      {isEnglish(meta!) && <SpeakButton text={card!.example} size={16} />}
-                    </div>
-                  )}
-
-                  {card!.note && (
-                    <RichText
-                      text={card!.note}
-                      markdown={md}
-                      className="mt-3 text-[15px] leading-[1.65] text-text2"
-                    />
-                  )}
-
-                  {card!.lang === 'python' && card!.runnable && (
-                    <div className="mt-3">
-                      <CodeRunner code={card!.code || card!.back} />
-                    </div>
-                  )}
-
-                  {isImage && (
-                    <div className="mt-3">
-                      <ImageOcclusion image={card!.image!} masks={card!.masks!} revealed={revealed} />
-                      <div className="mt-2 text-center text-[12px] text-text3">
-                        {revealed ? '已揭示' : '点击卡片揭示'}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* 左右评分图例 */}
-                <div className="mt-3 flex items-center justify-between border-t border-divider pt-[14px]">
-                  <span className="flex items-center gap-[6px]">
-                    <span className="text-[16px] font-bold text-good">←</span>
-                    <span className="text-[12px] font-semibold text-text2">已经会了</span>
-                  </span>
-                  <span className="flex items-center gap-[6px]">
-                    <span className="text-[12px] font-semibold text-text2">需要复习</span>
-                    <span className="text-[16px] font-bold text-primary">→</span>
-                  </span>
-                </div>
+          <motion.div
+            key={queue[pos]}
+            className="relative flex h-full w-full cursor-grab active:cursor-grabbing"
+            style={{ x, rotate, opacity: cardOpacity, touchAction: 'pan-y' }}
+            drag="x"
+            dragMomentum={false}
+            dragElastic={0.5}
+            onDrag={onDragMove}
+            onDragEnd={onDragEnd}
+            onTap={() => {
+              if (isImage) setRevealed((r) => !r)
+            }}
+          >
+            <div className="flex h-full w-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-float">
+              <div className="flex items-start justify-between gap-2">
+                <CardTag tag={meta!.tag} leech={leech} />
               </div>
 
-              {/* 方向叠层 */}
-              <Overlay opacity={op('left')} cls="bg-good/[0.9] border-good" label="已经会了" arrow="←" arrowFirst />
-              <Overlay opacity={op('right')} cls="bg-primary/[0.9] border-primary" label="需要复习" arrow="→" />
-            </motion.div>
-          </>
+              {/* 知识点内容（纵向可滚动） */}
+              <div className="mt-4 flex-1 overflow-y-auto no-scrollbar">
+                <div className="text-[24px] font-bold leading-[1.45] -tracking-[0.01em] text-text1">
+                  {card!.front}
+                </div>
+
+                {card!.back && (
+                  <div className="mt-4 text-[20px] font-extrabold leading-[1.4] -tracking-[0.01em] text-primary">
+                    {card!.back}
+                  </div>
+                )}
+
+                {card!.example && (
+                  <div className="mt-3 flex items-start gap-2">
+                    <span className="text-[15px] italic leading-[1.55] text-text2">
+                      {card!.example}
+                    </span>
+                    {isEnglish(meta!) && <SpeakButton text={card!.example} size={16} />}
+                  </div>
+                )}
+
+                {card!.note && (
+                  <RichText
+                    text={card!.note}
+                    markdown={md}
+                    className="mt-4 text-[16px] leading-[1.7] text-text2"
+                  />
+                )}
+
+                {card!.lang === 'python' && card!.runnable && (
+                  <div className="mt-4">
+                    <CodeRunner code={card!.code || card!.back} />
+                  </div>
+                )}
+
+                {isImage && (
+                  <div className="mt-4">
+                    <ImageOcclusion image={card!.image!} masks={card!.masks!} revealed={revealed} />
+                    <div className="mt-2 text-center text-[12px] text-text3">
+                      {revealed ? '已揭示' : '点击卡片揭示'}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 左右评分图例 */}
+              <div className="mt-4 flex items-center justify-between border-t border-divider pt-[16px]">
+                <span className="flex items-center gap-[6px]">
+                  <span className="text-[17px] font-bold text-good">←</span>
+                  <span className="text-[13px] font-semibold text-text2">认识</span>
+                </span>
+                <span className="flex items-center gap-[6px]">
+                  <span className="text-[13px] font-semibold text-text2">不认识</span>
+                  <span className="text-[17px] font-bold text-primary">→</span>
+                </span>
+              </div>
+            </div>
+
+            {/* 方向叠层 */}
+            <Overlay opacity={op('left')} cls="bg-good/[0.9] border-good" label="认识" arrow="←" arrowFirst />
+            <Overlay opacity={op('right')} cls="bg-primary/[0.9] border-primary" label="不认识" arrow="→" />
+          </motion.div>
         )}
       </div>
 

@@ -37,6 +37,10 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // 新版本立即接管，减少加到主屏后的缓存滞后
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         // content.json / progress.json 走网络优先，离线回落缓存
         runtimeCaching: [
           {
