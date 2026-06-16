@@ -1,5 +1,5 @@
 // 同步编排：拉取 content/progress、推送 progress（含浅合并冲突处理）、本地内容回退。
-import type { Content, Progress, Settings, StoredCard, WrongAnswer } from '../types'
+import type { Content, InboxItem, Progress, Settings, StoredCard, WrongAnswer } from '../types'
 import { emptyProgress } from '../types'
 import { readJson, writeJson } from './github'
 import {
@@ -10,10 +10,15 @@ import {
   dbSetProgress,
   dbGetProgressSha,
   dbSetProgressSha,
+  dbGetInbox,
+  dbSetInbox,
+  dbGetInboxSha,
+  dbSetInboxSha,
 } from './db'
 
 const CONTENT_PATH = 'content.json'
 const PROGRESS_PATH = 'progress.json'
+const INBOX_PATH = 'inbox.json'
 
 export const isConfigured = (s: Settings) => !!(s.owner && s.repo && s.pat)
 
@@ -25,12 +30,13 @@ export async function fetchLocalContent(): Promise<Content> {
   return (await r.json()) as Content
 }
 
-/** 启动拉取：内容 + 进度。优先 GitHub，失败回退本地缓存。 */
+/** 启动拉取：内容 + 进度 + 收集箱。优先 GitHub，失败回退本地缓存。 */
 export async function pullAll(
   s: Settings,
-): Promise<{ content: Content; progress: Progress; online: boolean }> {
+): Promise<{ content: Content; progress: Progress; inbox: InboxItem[]; online: boolean }> {
   let content: Content | undefined
   let progress: Progress | undefined
+  let inbox: InboxItem[] | undefined
   let online = false
 
   if (isConfigured(s)) {
@@ -44,6 +50,9 @@ export async function pullAll(
       const p = await readJson<Progress>(s.pat, s.owner, s.repo, PROGRESS_PATH)
       progress = p.data ?? emptyProgress()
       await dbSetProgressSha(p.sha)
+      const ib = await readJson<InboxItem[]>(s.pat, s.owner, s.repo, INBOX_PATH)
+      inbox = ib.data ?? []
+      await dbSetInboxSha(ib.sha)
       online = true
     } catch {
       online = false
@@ -59,9 +68,13 @@ export async function pullAll(
   if (!progress) {
     progress = (await dbGetProgress()) ?? emptyProgress()
   }
+  if (!inbox) {
+    inbox = (await dbGetInbox()) ?? []
+  }
   await dbSetProgress(progress)
+  await dbSetInbox(inbox)
 
-  return { content, progress, online }
+  return { content, progress, inbox, online }
 }
 
 /** 卡片进度取较新的 last_review */
@@ -130,6 +143,27 @@ export async function pushProgress(s: Settings, local: Progress): Promise<Progre
   )
   await dbSetProgressSha(newSha)
   await dbSetProgress(merged)
+  return merged
+}
+
+/** 收集箱合并：按 id 去重并集，按 createdAt 升序。 */
+export function mergeInbox(local: InboxItem[], remote: InboxItem[]): InboxItem[] {
+  const byId = new Map<string, InboxItem>()
+  for (const it of [...remote, ...local]) byId.set(it.id, it)
+  return [...byId.values()].sort(
+    (a, b) => +new Date(a.createdAt) - +new Date(b.createdAt),
+  )
+}
+
+/** 推送收集箱：GET 最新 → 合并 → 写回。返回合并结果。 */
+export async function pushInbox(s: Settings, local: InboxItem[]): Promise<InboxItem[]> {
+  if (!isConfigured(s)) throw new Error('未配置 GitHub 仓库与令牌')
+  const remote = await readJson<InboxItem[]>(s.pat, s.owner, s.repo, INBOX_PATH)
+  const merged = remote.data ? mergeInbox(local, remote.data) : local
+  const sha = remote.sha ?? (await dbGetInboxSha())
+  const newSha = await writeJson(s.pat, s.owner, s.repo, INBOX_PATH, merged, sha)
+  await dbSetInboxSha(newSha)
+  await dbSetInbox(merged)
   return merged
 }
 

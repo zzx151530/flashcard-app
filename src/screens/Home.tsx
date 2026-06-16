@@ -2,10 +2,22 @@ import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../state/store'
 import AppFrame from '../components/AppFrame'
-import { ChevronRight, Flame, deckVisual } from '../components/Icons'
+import {
+  ChevronRight,
+  Flame,
+  Search,
+  Funnel,
+  Inbox,
+  deckVisual,
+} from '../components/Icons'
 import { TONE } from '../components/tone'
 import { dateLine, greeting } from '../lib/format'
-import { deckStats, homeSummary, unresolvedWrongCount } from '../state/selectors'
+import {
+  deckStats,
+  homeSummary,
+  unresolvedWrongCount,
+  dueForecast,
+} from '../state/selectors'
 
 export default function Home() {
   const nav = useNavigate()
@@ -22,11 +34,29 @@ export default function Home() {
     () => unresolvedWrongCount(index, progress),
     [index, progress],
   )
+  const forecast = useMemo(
+    () => dueForecast(index, progress, settings, 7),
+    [index, progress, settings],
+  )
+  const tomorrow = forecast[1]?.count ?? 0
   const visibleDecks = stats.filter((d) => d.enabled)
 
   return (
     <AppFrame tabs wrongCount={wrongCount}>
       <div className="flex flex-col gap-[22px] px-5 pb-4 pt-3">
+        {/* 快捷入口 */}
+        <div className="-mb-1 flex items-center justify-end gap-1">
+          <IconBtn label="搜索" onClick={() => nav('/search')}>
+            <Search size={20} className="text-text2" />
+          </IconBtn>
+          <IconBtn label="自定义学习" onClick={() => nav('/custom')}>
+            <Funnel size={19} className="text-text2" />
+          </IconBtn>
+          <IconBtn label="收集箱" onClick={() => nav('/inbox')}>
+            <Inbox size={20} className="text-text2" />
+          </IconBtn>
+        </div>
+
         {/* 问候 */}
         <div className="flex flex-col gap-[14px]">
           <div className="flex items-start justify-between">
@@ -60,6 +90,11 @@ export default function Home() {
               <span className="text-[13px] font-medium text-text2">
                 含 {summary.fresh} 张新卡 · 已复习 {summary.reviewedToday}
               </span>
+              {tomorrow > 0 && (
+                <span className="text-[12px] font-medium text-text3">
+                  明天到期 {tomorrow} 张
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -119,5 +154,26 @@ export default function Home() {
         </button>
       </div>
     </AppFrame>
+  )
+}
+
+function IconBtn({
+  label,
+  onClick,
+  children,
+}: {
+  label: string
+  onClick: () => void
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-surface2"
+    >
+      {children}
+    </button>
   )
 }

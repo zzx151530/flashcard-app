@@ -6,7 +6,8 @@ import { TONE } from '../components/tone'
 import { deckVisual, CheckSquare, Check, Trash, CheckCircle } from '../components/Icons'
 import { stemSummary } from '../lib/grading'
 import { relativeTime } from '../lib/format'
-import { groupWrong, type WrongGroup } from '../state/selectors'
+import { groupWrong, dueWrongQueue, type WrongGroup } from '../state/selectors'
+import { Refresh } from '../components/Icons'
 
 export default function WrongAnswers() {
   const nav = useNavigate()
@@ -17,6 +18,10 @@ export default function WrongAnswers() {
 
   const all = useMemo(
     () => groupWrong(index, progress).filter((g) => !g.resolved),
+    [index, progress],
+  )
+  const dueCount = useMemo(
+    () => dueWrongQueue(index, progress).length,
     [index, progress],
   )
 
@@ -124,6 +129,19 @@ export default function WrongAnswers() {
           </div>
         )}
       </div>
+
+      {/* 复习错题入口 */}
+      {!batch && dueCount > 0 && (
+        <div className="px-4 pb-2">
+          <button
+            onClick={() => nav('/wrong-review')}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary/10 py-3 text-[14px] font-bold text-primary-ink"
+          >
+            <Refresh size={16} className="text-primary-ink" />
+            复习错题（{dueCount}）
+          </button>
+        </div>
+      )}
 
       {/* 列表 */}
       <div className="flex flex-col gap-2 px-4 pb-2">

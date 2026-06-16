@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../state/store'
 import { ChevronLeft, Lightbulb, Check, X, Trash } from '../components/Icons'
 import { answerText } from '../lib/grading'
+import RichText from '../components/RichText'
 
 export default function WrongDetail() {
   const { id = '' } = useParams()
@@ -101,9 +102,7 @@ export default function WrongDetail() {
             <Lightbulb size={15} className="text-primary" />
             <span className="text-[12px] font-bold text-primary-ink">解析</span>
           </div>
-          <div className="text-[14px] leading-[1.65] text-text2">
-            {q.explanation}
-          </div>
+          <RichText text={q.explanation} markdown className="text-[14px] leading-[1.65] text-text2" />
         </div>
       </div>
 

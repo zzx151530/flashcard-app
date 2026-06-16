@@ -77,3 +77,12 @@ export function applyRating(
 export function isDue(s: StoredCard, now = new Date()): boolean {
   return new Date(s.due).getTime() <= now.getTime()
 }
+
+/** 错题/二元评分：答对=Good，答错=Again（复用同一调度引擎）。 */
+export function gradeStored(
+  stored: StoredCard | undefined,
+  correct: boolean,
+  now = new Date(),
+): StoredCard {
+  return applyRating(stored, correct ? 'right' : 'left', now).stored
+}

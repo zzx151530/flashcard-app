@@ -12,6 +12,8 @@ import {
   Check,
   X,
 } from '../components/Icons'
+import SpeakButton from '../components/SpeakButton'
+import RichText from '../components/RichText'
 
 const TYPE_LABEL = { mcq: '选择题', cloze: '填空题', short: '简答题' } as const
 const QUIZ_SIZE = 10
@@ -189,6 +191,7 @@ export default function Quiz() {
           {cur.question.type === 'mcq' && (
             <McqView
               q={cur.question}
+              english={cur.deckId.startsWith('english')}
               answered={answered}
               chosen={chosen}
               onChoose={answerMcq}
@@ -198,6 +201,7 @@ export default function Quiz() {
           {cur.question.type === 'cloze' && (
             <ClozeView
               q={cur.question}
+              english={cur.deckId.startsWith('english')}
               answered={answered}
               correct={correct}
               input={input}
@@ -255,7 +259,7 @@ function Explanation({ text }: { text: string }) {
           解析
         </span>
       </div>
-      <div className="text-[14px] leading-[1.65] text-text2">{text}</div>
+      <RichText text={text} markdown className="text-[14px] leading-[1.65] text-text2" />
     </div>
   )
 }
@@ -273,12 +277,14 @@ function NextButton({ onNext }: { onNext: () => void }) {
 
 function McqView({
   q,
+  english,
   answered,
   chosen,
   onChoose,
   onNext,
 }: {
   q: Extract<QuestionMeta['question'], { type: 'mcq' }>
+  english: boolean
   answered: boolean
   chosen: number | null
   onChoose: (i: number) => void
@@ -286,8 +292,11 @@ function McqView({
 }) {
   return (
     <>
-      <div className="text-[21px] font-bold -tracking-[0.01em] text-text1">
-        {q.stem}
+      <div className="flex items-start gap-2">
+        <div className="flex-1 text-[21px] font-bold -tracking-[0.01em] text-text1">
+          {q.stem}
+        </div>
+        {english && <SpeakButton text={q.stem.replace(/_{3,}/g, ' blank ')} />}
       </div>
       <div className="flex flex-col gap-[10px]">
         {q.options.map((opt, i) => {
@@ -343,6 +352,7 @@ function McqView({
 
 function ClozeView({
   q,
+  english,
   answered,
   correct,
   input,
@@ -351,6 +361,7 @@ function ClozeView({
   onNext,
 }: {
   q: Extract<QuestionMeta['question'], { type: 'cloze' }>
+  english: boolean
   answered: boolean
   correct: boolean | null
   input: string
@@ -361,6 +372,11 @@ function ClozeView({
   const { before, after } = parseCloze(q.stem)
   return (
     <>
+      {english && (
+        <div className="flex justify-end">
+          <SpeakButton text={q.stem.replace(/_{3,}/g, ' blank ')} />
+        </div>
+      )}
       <div className="text-[22px] font-bold leading-[1.5] -tracking-[0.01em] text-text1">
         {before}
         {answered ? (
@@ -478,10 +494,9 @@ function ShortView({
                 参考答案 · 解析
               </span>
             </div>
-            <div className="text-[14px] leading-[1.7] text-text2">
+            <div className="flex flex-col gap-1 text-[14px] leading-[1.7] text-text2">
               <span className="font-semibold text-text1">{q.answer}</span>
-              <br />
-              {q.explanation}
+              <RichText text={q.explanation} markdown />
             </div>
           </div>
           <div className="flex gap-[10px]">

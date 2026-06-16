@@ -12,7 +12,13 @@ import {
   recentAccuracy,
   heatmap,
   accuracySpark,
+  cardLeech,
+  dueForecast,
+  dueWrongQueue,
+  searchContent,
+  customCardQueue,
 } from './selectors'
+import { LEECH_THRESHOLD } from '../types'
 
 const content: Content = {
   version: 't',
@@ -201,5 +207,71 @@ describe('accuracySpark', () => {
     expect(s.length).toBeGreaterThan(0)
     expect(s.length).toBeLessThanOrEqual(8)
     for (const v of s) expect(v).toBeGreaterThanOrEqual(0), expect(v).toBeLessThanOrEqual(100)
+  })
+})
+
+// ---------------- 增补功能 ----------------
+
+describe('cardLeech', () => {
+  it('flags a card whose lapses reach the threshold', () => {
+    const p = empty()
+    p.cards.a1 = { ...learned('2026-06-20', 2), lapses: LEECH_THRESHOLD }
+    p.cards.a2 = { ...learned('2026-06-20', 2), lapses: LEECH_THRESHOLD - 1 }
+    expect(cardLeech(p, 'a1')).toBe(true)
+    expect(cardLeech(p, 'a2')).toBe(false)
+    expect(cardLeech(p, 'a3')).toBe(false) // 未学
+  })
+})
+
+describe('dueForecast', () => {
+  const now = new Date(2026, 5, 16, 12)
+  it('buckets due cards by day, overdue counted today', () => {
+    const p = empty()
+    p.cards.a1 = learned(new Date(2026, 5, 10).toISOString()) // 逾期 → 今天
+    p.cards.a2 = learned(new Date(2026, 5, 18).toISOString()) // 后天
+    const f = dueForecast(index, p, settings(), 7, now)
+    expect(f).toHaveLength(7)
+    expect(f[0].count).toBe(1) // 逾期计入今天
+    expect(f[2].count).toBe(1) // +2 天
+  })
+})
+
+describe('dueWrongQueue', () => {
+  it('includes due unresolved wrongs, excludes resolved and future', () => {
+    const now = new Date('2026-06-16T12:00:00Z')
+    const p = empty()
+    const srs = (due: string) => ({ ...learned(due), lapses: 0 })
+    p.wrongAnswers = [
+      { questionId: 'qa1', myAnswer: 'x', wrongAt: '2026-06-15T00:00:00Z', resolved: false, srs: srs('2026-06-15T00:00:00Z') },
+      { questionId: 'qa2', myAnswer: 'x', wrongAt: '2026-06-15T00:00:00Z', resolved: true, srs: srs('2026-06-15T00:00:00Z') },
+      { questionId: 'qb1', myAnswer: 'x', wrongAt: '2026-06-15T00:00:00Z', resolved: false, srs: srs('2026-06-20T00:00:00Z') },
+    ]
+    const q = dueWrongQueue(index, p, now)
+    expect(q).toContain('qa1')
+    expect(q).not.toContain('qa2')
+    expect(q).not.toContain('qb1')
+  })
+})
+
+describe('searchContent', () => {
+  it('matches card and question content, returns empty for blank query', () => {
+    expect(searchContent(index, '')).toHaveLength(0)
+    const r1 = searchContent(index, 'a3')
+    expect(r1.some((h) => h.kind === 'card' && h.id === 'a3')).toBe(true)
+    const r2 = searchContent(index, 's') // 题干（stem 均为 's'）
+    expect(r2.some((h) => h.kind === 'question')).toBe(true)
+  })
+})
+
+describe('customCardQueue', () => {
+  it('filters by deck / state / leech', () => {
+    const p = empty()
+    p.cards.a1 = { ...learned('2026-06-20', 2), lapses: LEECH_THRESHOLD }
+    const onlyA = customCardQueue(index, p, { decks: ['A'], modules: [], states: [], leechOnly: false })
+    expect(onlyA).toEqual(['a1', 'a2', 'a3'])
+    const onlyNew = customCardQueue(index, p, { decks: [], modules: [], states: ['new'], leechOnly: false })
+    expect(onlyNew).not.toContain('a1') // a1 已学
+    const leech = customCardQueue(index, p, { decks: [], modules: [], states: [], leechOnly: true })
+    expect(leech).toEqual(['a1'])
   })
 })

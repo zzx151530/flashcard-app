@@ -7,6 +7,21 @@
 - 没有任何「每日上限」；新卡按需拉取，复习不设上限
 - 浅色 / 深色自动跟随系统；UI 严格还原《学习小卡》设计系统
 
+### 增补的 12 项体验增强（全部离线可用，运行时无大模型）
+
+- **发音朗读 (TTS)**：Web Speech API 朗读英文卡面/例句；无英文语音时按钮置灰优雅降级。
+- **「写出来」作答模式**：有 `answerKey` 的卡先输入再比对（设置页可开关），其余仍为翻面卡。
+- **浏览器内运行 Python**：`lang:'python' & runnable` 的卡用 Pyodide(WASM) 懒加载执行，SW 缓存，不拖慢首屏。
+- **错题纳入间隔重复**：错题带 FSRS 调度，「复习错题」按到期取题；连续答对 2 次自动掌握。
+- **撤销评分 + 难点卡 (leech)**：复习页一步撤销；`lapses≥8` 自动标「难点」，可在自定义学习筛出。
+- **自定义 / 筛选学习**：按 学科 / 模块 / 卡状态 / 难点 临时拉一组练习，不影响正常到期队列。
+- **Markdown 卡面 + 代码高亮**：卡背与题目解析支持 Markdown，代码块自研轻量高亮。
+- **连续天数 + 热力图 + 到期预测**：首页连续天数、已复习数、明日到期；统计页 18 周热力图 + 未来 7 天到期。
+- **全局搜索**：纯客户端全文检索卡片/题目，卡片可直接进单卡复习。
+- **图像遮挡卡**：`image` + `masks` 遮住区域，翻面揭示（适合维度图）。
+- **速记收集箱**：快速录入文字条目，同步到私有仓库 `inbox.json`（扩写成卡在 Part 3）。
+- **例句 + 正反双向卡（Part 3 字段预留）**：App 侧已能渲染 `example`，双向卡当两张普通卡调度。
+
 ## 技术栈
 
 Vite · React · TypeScript · Tailwind CSS · ts-fsrs · IndexedDB(idb) · zustand · framer-motion · vite-plugin-pwa
@@ -59,7 +74,7 @@ public/
 
 ### 1. 建两个仓库
 - **公开仓库 `flashcard-app`**：放本项目源码（源码公开无妨，不含任何秘密）。
-- **私有仓库 `flashcard-data`**：放学习数据。先把本仓库的 `public/content.json` 复制进去，命名为根目录的 `content.json`。`progress.json` 不用手动建，App 首次同步会自动创建。
+- **私有仓库 `flashcard-data`**：放学习数据。先把本仓库的 `public/content.json` 复制进去，命名为根目录的 `content.json`。`progress.json`（进度）与 `inbox.json`（收集箱）不用手动建，App 首次同步会自动创建。
 
 > 仓库名可改。若源码仓库不叫 `flashcard-app`，部署时 Actions 会自动用实际仓库名作为 base 路径（见 `deploy.yml`）。
 

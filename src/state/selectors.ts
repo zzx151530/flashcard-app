@@ -1,5 +1,6 @@
 // 纯函数派生：学科统计、复习队列、错题分组、统计页数据。
 import type { Progress, Settings, StoredCard, WrongAnswer } from '../types'
+import { LEECH_THRESHOLD } from '../types'
 import type { CardMeta, ContentIndex, QuestionMeta } from '../lib/content'
 import { isDue } from '../lib/srs'
 import { dayKey, reviewedToday, streakDays } from '../lib/format'
@@ -270,4 +271,145 @@ export function accuracyDelta(progress: Progress, n = 30): number | null {
   const acc = (arr: typeof log) =>
     arr.length ? arr.filter((e) => e.rating > 1).length / arr.length : 0
   return Math.round((acc(log.slice(mid)) - acc(log.slice(0, mid))) * 100)
+}
+
+// ---------------- 增补功能派生 ----------------
+
+/** 难点卡（leech）：lapses 累计达阈值 */
+export function cardLeech(progress: Progress, cardId: string): boolean {
+  return (progress.cards[cardId]?.lapses ?? 0) >= LEECH_THRESHOLD
+}
+
+/** 卡状态：'new' | 'learning' | 'review' */
+export function cardStateName(progress: Progress, cardId: string): 'new' | 'learning' | 'review' {
+  const st = progress.cards[cardId]
+  if (!st) return 'new'
+  if (st.state === 2) return 'review'
+  return 'learning' // Learning(1) / Relearning(3)
+}
+
+/** 到期预测：未来 days 天每天到期卡数（index 0 = 今天，含逾期）。 */
+export function dueForecast(
+  index: ContentIndex,
+  progress: Progress,
+  settings: Settings,
+  days = 7,
+  now = new Date(),
+): { date: string; count: number }[] {
+  const start = new Date(now)
+  start.setHours(0, 0, 0, 0)
+  const buckets = Array.from({ length: days }, (_, i) => {
+    const d = new Date(start)
+    d.setDate(d.getDate() + i)
+    return { date: dayKey(d), count: 0 }
+  })
+  for (const m of index.cards) {
+    if (!isDeckEnabled(settings, m.deckId)) continue
+    const st = progress.cards[m.card.id]
+    if (!st) continue
+    const due = new Date(st.due)
+    const diff = Math.floor((due.getTime() - start.getTime()) / 86400000)
+    const idx = Math.min(days - 1, Math.max(0, diff)) // 逾期→今天
+    if (diff < days) buckets[idx].count++
+  }
+  return buckets
+}
+
+/** 错题复习队列：未掌握且（srs 到期或无 srs）的题，按到期升序。 */
+export function dueWrongQueue(
+  index: ContentIndex,
+  progress: Progress,
+  now = new Date(),
+): string[] {
+  const seen = new Set<string>()
+  const list: { id: string; due: number }[] = []
+  for (const w of progress.wrongAnswers) {
+    if (w.resolved || seen.has(w.questionId)) continue
+    if (!index.questionById.has(w.questionId)) continue
+    seen.add(w.questionId)
+    const due = w.srs ? new Date(w.srs.due).getTime() : 0
+    if (due <= now.getTime()) list.push({ id: w.questionId, due })
+  }
+  list.sort((a, b) => a.due - b.due)
+  return list.map((x) => x.id)
+}
+
+// ---------------- 全局搜索 ----------------
+
+export interface SearchHit {
+  kind: 'card' | 'question'
+  id: string
+  title: string
+  sub: string
+  tag: string
+}
+
+export function searchContent(index: ContentIndex, queryRaw: string): SearchHit[] {
+  const q = queryRaw.trim().toLowerCase()
+  if (q.length < 1) return []
+  const hits: SearchHit[] = []
+  for (const m of index.cards) {
+    const hay = [m.card.front, m.card.back, m.card.note, m.card.example]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+    if (hay.includes(q)) {
+      hits.push({
+        kind: 'card',
+        id: m.card.id,
+        title: m.card.front.replace(/_{3,}/g, '___'),
+        sub: m.card.back,
+        tag: m.tag,
+      })
+    }
+  }
+  for (const m of index.questions) {
+    const opts = m.question.type === 'mcq' ? m.question.options.join(' ') : ''
+    const hay = [m.question.stem, m.question.explanation, opts].join(' ').toLowerCase()
+    if (hay.includes(q)) {
+      hits.push({
+        kind: 'question',
+        id: m.question.id,
+        title: m.question.stem.replace(/_{3,}/g, '___'),
+        sub: { mcq: '选择题', cloze: '填空题', short: '简答题' }[m.question.type],
+        tag: m.tag,
+      })
+    }
+  }
+  return hits.slice(0, 50)
+}
+
+// ---------------- 自定义 / 筛选学习 ----------------
+
+export interface CustomFilter {
+  decks: string[] // 空=全部
+  modules: string[] // 空=全部
+  states: ('new' | 'learning' | 'review')[] // 空=全部
+  leechOnly: boolean
+}
+
+export function customCardQueue(
+  index: ContentIndex,
+  progress: Progress,
+  filter: CustomFilter,
+): string[] {
+  return index.cards
+    .filter((m) => {
+      if (filter.decks.length && !filter.decks.includes(m.deckId)) return false
+      if (filter.modules.length && !filter.modules.includes(m.moduleId)) return false
+      if (filter.states.length && !filter.states.includes(cardStateName(progress, m.card.id)))
+        return false
+      if (filter.leechOnly && !cardLeech(progress, m.card.id)) return false
+      return true
+    })
+    .map((m) => m.card.id)
+}
+
+/** 统计某筛选下的候选卡数（预览用） */
+export function customCount(
+  index: ContentIndex,
+  progress: Progress,
+  filter: CustomFilter,
+): number {
+  return customCardQueue(index, progress, filter).length
 }

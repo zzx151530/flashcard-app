@@ -8,6 +8,7 @@ import {
   accuracyDelta,
   accuracySpark,
   deckMastery,
+  dueForecast,
   heatmap,
   isDeckEnabled,
   recentAccuracy,
@@ -39,6 +40,10 @@ export default function Stats() {
   const delta = useMemo(() => accuracyDelta(progress, 30), [progress])
   const spark = useMemo(() => accuracySpark(progress, 8), [progress])
   const mastery = useMemo(() => deckMastery(index, progress), [index, progress])
+  const forecast = useMemo(
+    () => dueForecast(index, progress, settings, 7),
+    [index, progress, settings],
+  )
   const wrongCount = unresolvedWrongCount(index, progress)
 
   const [revealPat, setRevealPat] = useState(false)
@@ -171,6 +176,14 @@ export default function Stats() {
           </svg>
         </div>
 
+        {/* 到期预测 */}
+        <section className="flex flex-col gap-3">
+          <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-text3">
+            未来 7 天到期
+          </span>
+          <Forecast data={forecast} />
+        </section>
+
         {/* 学科掌握度 */}
         <section className="flex flex-col gap-[13px]">
           <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-text3">
@@ -224,6 +237,25 @@ export default function Stats() {
                 </div>
               )
             })}
+          </div>
+        </section>
+
+        {/* 作答模式 */}
+        <section className="flex flex-col gap-[9px]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-text3">
+            作答模式
+          </span>
+          <div className="flex items-center justify-between rounded-lg border border-border bg-surface px-4 py-[14px]">
+            <div className="flex flex-col gap-[2px]">
+              <span className="text-[15px] font-semibold text-text1">写出来再比对</span>
+              <span className="text-[12px] text-text3">
+                有参考答案的卡先输入再翻面（其余仍为翻面卡）
+              </span>
+            </div>
+            <Switch
+              on={!!settings.writeMode}
+              onClick={() => void saveSettings({ writeMode: !settings.writeMode })}
+            />
           </div>
         </section>
 
@@ -390,6 +422,34 @@ function Field({
         spellCheck={false}
         className="h-[46px] rounded-md border border-border bg-field px-[14px] text-[14px] text-text1 outline-none placeholder:text-text3 focus:border-primary focus:ring-[3px] focus:ring-primary/15"
       />
+    </div>
+  )
+}
+
+const WEEK = ['日', '一', '二', '三', '四', '五', '六']
+
+function Forecast({ data }: { data: { date: string; count: number }[] }) {
+  const max = Math.max(1, ...data.map((d) => d.count))
+  return (
+    <div className="flex items-end justify-between gap-2 rounded-lg border border-border bg-surface p-4 shadow-card">
+      {data.map((d, i) => {
+        const [y, m, day] = d.date.split('-').map(Number)
+        const wd = new Date(y, m - 1, day).getDay()
+        const label = i === 0 ? '今' : i === 1 ? '明' : `周${WEEK[wd]}`
+        const h = Math.round((d.count / max) * 56)
+        return (
+          <div key={d.date} className="flex flex-1 flex-col items-center gap-[6px]">
+            <span className="text-[11px] font-bold text-text2">{d.count || ''}</span>
+            <div className="flex h-[56px] w-full items-end justify-center">
+              <div
+                className={`w-[60%] rounded-[4px] ${d.count ? 'bg-primary' : 'bg-border'}`}
+                style={{ height: `${d.count ? Math.max(6, h) : 4}px` }}
+              />
+            </div>
+            <span className="text-[11px] text-text3">{label}</span>
+          </div>
+        )
+      })}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { mergeProgress } from './sync'
-import type { Progress, StoredCard } from '../types'
+import { mergeProgress, mergeInbox } from './sync'
+import type { InboxItem, Progress, StoredCard } from '../types'
 
 const card = (due: string, last: string | null, reps = 1): StoredCard => ({
   due,
@@ -74,5 +74,20 @@ describe('mergeProgress', () => {
     expect(m.reviewLog).toHaveLength(3) // shared 去重
     expect(m.reviewLog[0].reviewedAt).toBe('2026-06-14T10:00:00Z') // 升序
     expect(m.reviewLog[2].reviewedAt).toBe('2026-06-16T10:00:00Z')
+  })
+})
+
+describe('mergeInbox', () => {
+  it('unions by id, sorted by createdAt ascending', () => {
+    const local: InboxItem[] = [
+      { id: '1', text: 'a', createdAt: '2026-06-16T10:00:00Z' },
+      { id: '2', text: 'b', createdAt: '2026-06-16T12:00:00Z' },
+    ]
+    const remote: InboxItem[] = [
+      { id: '1', text: 'a', createdAt: '2026-06-16T10:00:00Z' },
+      { id: '3', text: 'c', createdAt: '2026-06-15T10:00:00Z' },
+    ]
+    const m = mergeInbox(local, remote)
+    expect(m.map((i) => i.id)).toEqual(['3', '1', '2'])
   })
 })

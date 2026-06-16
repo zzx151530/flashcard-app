@@ -74,6 +74,16 @@ with sync_playwright() as p:
         r0, r1 = drag_and_wait(page, dx, dy)
         check(f"复习-{label}推进一张", r1 == r0 - 1, f"{r0}->{r1}")
 
+    # 撤销评分（回退一步）
+    undo_btn = page.get_by_role("button", name="撤销")
+    if undo_btn.count() > 0:
+        r0 = remaining(page)
+        undo_btn.click()
+        page.wait_for_timeout(400)
+        check("撤销评分回退一张", remaining(page) == r0 + 1, f"{r0}->{remaining(page)}")
+    else:
+        check("撤销评分回退一张", False, "无撤销按钮")
+
     page.goto(BASE + "/", wait_until="networkidle")
     page.wait_for_timeout(400)
 
@@ -104,7 +114,7 @@ with sync_playwright() as p:
             return ok
 
     expl_shown = True
-    for _ in range(9):
+    for _ in range(14):
         if page.get_by_text("本组完成").count():
             break
         if not answer_current_wrong():
@@ -170,6 +180,106 @@ with sync_playwright() as p:
     page.get_by_role("button", name=re.compile("测试连接")).click()
     page.wait_for_timeout(500)
     check("未填令牌时测试连接给出提示", page.get_by_text(re.compile("填写|失败|owner")).count() > 0)
+
+    # ========== 增补功能 ==========
+
+    # 搜索
+    page.goto(BASE + "/#/search", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    page.get_by_placeholder(re.compile("搜索")).fill("tuple")
+    page.wait_for_timeout(500)
+    check("全局搜索返回结果", page.locator("button:has-text('卡片')").count() > 0)
+
+    # 自定义学习
+    page.goto(BASE + "/#/custom", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    page.get_by_role("button", name="Python 语法").first.click()
+    page.wait_for_timeout(300)
+    start_btn = page.get_by_role("button", name=re.compile("开始练习"))
+    check("自定义学习可生成队列", start_btn.count() > 0 and not start_btn.first.is_disabled())
+
+    # 收集箱：新增 + 删除
+    page.goto(BASE + "/#/inbox", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    page.get_by_placeholder(re.compile("随手记")).fill("present perfect 用法")
+    page.get_by_role("button", name="添加").click()
+    page.wait_for_timeout(400)
+    added = page.get_by_text("present perfect 用法").count() > 0
+    page.get_by_role("button", name="删除").first.click()
+    page.wait_for_timeout(400)
+    emptied = page.get_by_text("还没有速记").count() > 0
+    check("收集箱新增并删除", added and emptied)
+
+    # Markdown 代码块渲染（搜索 → 单卡复习 → 翻面）
+    page.goto(BASE + "/#/search", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    page.get_by_placeholder(re.compile("搜索")).fill("区别")
+    page.wait_for_timeout(500)
+    md_card = page.locator("button:has-text('卡片')").first
+    if md_card.count() > 0:
+        md_card.click()
+        page.wait_for_timeout(600)
+        flip(page)
+        page.wait_for_timeout(400)
+        check("Markdown 卡渲染代码块", page.get_by_text("TypeError").count() > 0)
+
+    # 图像遮挡卡
+    page.goto(BASE + "/#/search", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    page.get_by_placeholder(re.compile("搜索")).fill("维度")
+    page.wait_for_timeout(500)
+    img_card = page.locator("button:has-text('卡片')").first
+    if img_card.count() > 0:
+        img_card.click()
+        page.wait_for_timeout(600)
+        check("图像遮挡卡显示图片", page.locator("img").count() > 0)
+
+    # 写出来模式
+    page.goto(BASE + "/#/stats", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    page.get_by_role("switch").nth(4).click()  # 第 5 个开关 = 写出来
+    page.wait_for_timeout(300)
+    page.goto(BASE + "/#/review", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    check("写出来模式显示输入框", page.get_by_placeholder("写出答案…").count() > 0)
+    # 关回去，避免影响后续
+    page.goto(BASE + "/#/stats", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    page.get_by_role("switch").nth(4).click()
+    page.wait_for_timeout(300)
+
+    # 复习错题：先经刷题制造一条到期错题（前面批量删除已清空）
+    page.goto(BASE + "/#/quiz", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    answer_current_wrong()
+    page.wait_for_timeout(400)
+    page.goto(BASE + "/#/wrong", wait_until="networkidle")
+    page.wait_for_timeout(500)
+    wr = page.get_by_role("button", name=re.compile("复习错题"))
+    if wr.count() > 0:
+        wr.click()
+        page.wait_for_timeout(500)
+        check("错题复习进入会话", page.get_by_role("button", name="显示答案").count() > 0)
+    else:
+        check("错题复习进入会话", False, "未出现复习错题入口")
+
+    # Pyodide 运行（best-effort，联网懒加载）
+    try:
+        page.goto(BASE + "/#/search", wait_until="networkidle")
+        page.wait_for_timeout(400)
+        page.get_by_placeholder(re.compile("搜索")).fill("平方和")
+        page.wait_for_timeout(500)
+        rc = page.locator("button:has-text('卡片')").first
+        if rc.count() > 0:
+            rc.click()
+            page.wait_for_timeout(600)
+            flip(page)
+            page.wait_for_timeout(400)
+            page.get_by_role("button", name=re.compile("运行")).click()
+            page.wait_for_selector("text=285", timeout=90000)
+            check("Pyodide 运行 Python 得到 285", page.get_by_text("285").count() > 0)
+    except Exception as e:
+        print("PYODIDE best-effort skip:", str(e)[:80])
 
     browser.close()
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { newStoredCard, serialize, deserialize, applyRating, isDue, GESTURE_RATING } from './srs'
+import { newStoredCard, serialize, deserialize, applyRating, isDue, gradeStored, GESTURE_RATING } from './srs'
 import { createEmptyCard } from 'ts-fsrs'
 import type { Gesture } from '../types'
 
@@ -69,5 +69,16 @@ describe('isDue', () => {
     const future = { ...newStoredCard(now), due: '2026-06-17T12:00:00Z' }
     expect(isDue(past, now)).toBe(true)
     expect(isDue(future, now)).toBe(false)
+  })
+})
+
+describe('gradeStored (错题/二元评分)', () => {
+  const now = new Date('2026-06-16T12:00:00Z')
+  it('correct = Good advances; incorrect = Again schedules sooner', () => {
+    const good = gradeStored(undefined, true, now)
+    const again = gradeStored(undefined, false, now)
+    expect(good.reps).toBe(1)
+    expect(new Date(good.due).getTime()).toBeGreaterThan(now.getTime())
+    expect(new Date(again.due).getTime()).toBeLessThanOrEqual(new Date(good.due).getTime())
   })
 })

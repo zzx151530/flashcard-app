@@ -17,13 +17,17 @@
                   "id": "c-eg-1",
                   "front": "I ___ here since 2020.",
                   "back": "have lived",
-                  "note": "现在完成时（present perfect），表示从过去持续到现在，常配 since / for。"
+                  "note": "现在完成时（present perfect），表示从过去持续到现在，常配 since / for。",
+                  "answerKey": "have lived",
+                  "example": "I have lived here since 2020."
                 },
                 {
                   "id": "c-eg-2",
                   "front": "She ___ to Paris twice.",
                   "back": "has been",
-                  "note": "have/has been to 表示去过某地（经历）；have/has gone to 表示去了还没回来。"
+                  "note": "have/has been to 表示去过某地（经历）；have/has gone to 表示去了还没回来。",
+                  "answerKey": "has been",
+                  "example": "She has been to Paris twice."
                 },
                 {
                   "id": "c-eg-3",
@@ -38,7 +42,12 @@
                   "kpId": "kp-eg-tense",
                   "type": "mcq",
                   "stem": "Which is correct?",
-                  "options": ["I have went", "I have gone", "I has gone", "I gone"],
+                  "options": [
+                    "I have went",
+                    "I have gone",
+                    "I has gone",
+                    "I gone"
+                  ],
                   "answer": 1,
                   "explanation": "现在完成时为 have/has + 过去分词。go 的过去分词是 gone；went 是过去式，不能跟在 have 后；主语 I 用 have 而非 has。"
                 },
@@ -47,7 +56,12 @@
                   "kpId": "kp-eg-tense",
                   "type": "mcq",
                   "stem": "They ___ TV when I came in.",
-                  "options": ["watch", "watched", "were watching", "are watching"],
+                  "options": [
+                    "watch",
+                    "watched",
+                    "were watching",
+                    "are watching"
+                  ],
                   "answer": 2,
                   "explanation": "过去进行时 were watching 表示过去某一刻正在进行的动作。"
                 }
@@ -67,7 +81,9 @@
                   "id": "c-eg-4",
                   "front": "She is good ___ math.",
                   "back": "at",
-                  "note": "be good at sth 表示擅长某事，固定搭配，介词用 at；类似 be bad at、be skilled at。"
+                  "note": "be good at sth 表示擅长某事，固定搭配，介词用 at；类似 be bad at、be skilled at。",
+                  "answerKey": "at",
+                  "example": "She is good at math."
                 },
                 {
                   "id": "c-eg-5",
@@ -82,7 +98,9 @@
                   "kpId": "kp-eg-prep",
                   "type": "cloze",
                   "stem": "She is good ___ math.（介词）",
-                  "answer": ["at"],
+                  "answer": [
+                    "at"
+                  ],
                   "explanation": "be good at sth 表示「擅长某事」，是固定搭配，介词用 at；类似 be bad at、be skilled at。"
                 }
               ]
@@ -107,13 +125,17 @@
                   "id": "c-ep-1",
                   "front": "I ___ an old friend yesterday.",
                   "back": "ran into",
-                  "note": "短语动词 run into：偶然遇见某人 = meet by chance。"
+                  "note": "短语动词 run into：偶然遇见某人 = meet by chance。",
+                  "answerKey": "ran into",
+                  "example": "I ran into an old friend yesterday."
                 },
                 {
                   "id": "c-ep-2",
                   "front": "Please ___ the meeting to next week.",
                   "back": "put off",
-                  "note": "put off 推迟 = postpone。"
+                  "note": "put off 推迟 = postpone。",
+                  "answerKey": "put off",
+                  "example": "Please put off the meeting to next week."
                 },
                 {
                   "id": "c-ep-3",
@@ -136,7 +158,10 @@
                   "kpId": "kp-ep-verb",
                   "type": "cloze",
                   "stem": "Please ___ the meeting to next week.（推迟）",
-                  "answer": ["put off", "postpone"],
+                  "answer": [
+                    "put off",
+                    "postpone"
+                  ],
                   "explanation": "put off = postpone，表示推迟。"
                 }
               ]
@@ -173,7 +198,8 @@
                   "id": "c-py-3",
                   "front": "Call ___ to get the length of a list.",
                   "back": "len()",
-                  "note": "内置函数 len() 返回序列长度。"
+                  "note": "内置函数 len() 返回序列长度。",
+                  "answerKey": "len()"
                 }
               ],
               "questions": [
@@ -190,9 +216,52 @@
                   "kpId": "kp-py-basic",
                   "type": "mcq",
                   "stem": "下列哪个会创建一个元组（tuple）？",
-                  "options": ["[1, 2, 3]", "{1, 2, 3}", "(1, 2, 3)", "{'a': 1}"],
+                  "options": [
+                    "[1, 2, 3]",
+                    "{1, 2, 3}",
+                    "(1, 2, 3)",
+                    "{'a': 1}"
+                  ],
                   "answer": 2,
                   "explanation": "圆括号 (1, 2, 3) 创建 tuple；方括号是 list，花括号视内容是 set 或 dict。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mod-py-run",
+          "name": "动手运行",
+          "knowledgePoints": [
+            {
+              "id": "kp-py-run",
+              "name": "在浏览器里跑 Python",
+              "cards": [
+                {
+                  "id": "c-py-run1",
+                  "front": "用一行代码求 0–9 的平方和。",
+                  "back": "sum(x*x for x in range(10))",
+                  "lang": "python",
+                  "runnable": true,
+                  "code": "print(sum(x*x for x in range(10)))",
+                  "note": "生成器表达式 + 内置 sum，结果应为 285。"
+                },
+                {
+                  "id": "c-py-md1",
+                  "front": "list 与 tuple 有什么区别？",
+                  "back": "可变 vs 不可变",
+                  "format": "markdown",
+                  "note": "Python 的两种序列：\n\n- **list** 可变（mutable），可增删改\n- **tuple** 不可变（immutable），可作字典键\n\n```python\nt = (1, 2, 3)   # tuple\nl = [1, 2, 3]   # list\nl.append(4)     # OK\n# t.append(4)   # TypeError\n```"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-py-run1",
+                  "kpId": "kp-py-run",
+                  "type": "short",
+                  "stem": "`range(10)` 生成哪些数字？",
+                  "answer": "0 到 9（不含 10），共 10 个整数。",
+                  "explanation": "`range(stop)` 从 0 开始、步长 1、**不包含** stop。"
                 }
               ]
             }
@@ -216,13 +285,15 @@
                   "id": "c-pt-1",
                   "front": "optimizer.___   # 梯度清零",
                   "back": "zero_grad()",
-                  "note": "每个训练步开始前清空梯度，否则梯度会在反向传播时累加。"
+                  "note": "每个训练步开始前清空梯度，否则梯度会在反向传播时累加。",
+                  "answerKey": "zero_grad()"
                 },
                 {
                   "id": "c-pt-2",
                   "front": "loss.___ computes gradients via autograd.",
                   "back": "backward()",
-                  "note": "反向传播，自动求导计算各参数梯度。"
+                  "note": "反向传播，自动求导计算各参数梯度。",
+                  "answerKey": "backward()"
                 },
                 {
                   "id": "c-pt-3",
@@ -255,6 +326,40 @@
                   "explanation": "loss.backward() 触发 autograd 反向传播；optimizer.step() 用计算好的梯度更新参数。"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "id": "mod-pt-shape",
+          "name": "维度图",
+          "knowledgePoints": [
+            {
+              "id": "kp-pt-shape",
+              "name": "线性层维度",
+              "cards": [
+                {
+                  "id": "c-pt-img1",
+                  "front": "回忆这个线性层的输入/输出维度。",
+                  "back": "nn.Linear(784, 10)",
+                  "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTcwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxNzAiIGZpbGw9IiNmNGY2ZjgiLz4KPHJlY3QgeD0iMTgiIHk9IjU1IiB3aWR0aD0iOTYiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI2RiZTZmYiIgc3Ryb2tlPSIjMmY2ZmUwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjYiIHk9IjgyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFmMjczMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L6T5YWlPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMTA2IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmY2ZmUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj43ODQ8L3RleHQ+CjxyZWN0IHg9IjE1MiIgeT0iNTUiIHdpZHRoPSI5NiIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM5YmI0ZDgiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIyMDAiIHk9IjkyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMWYyNzMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ubi5MaW5lYXI8L3RleHQ+CjxyZWN0IHg9IjI4NiIgeT0iNTUiIHdpZHRoPSI5NiIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjZGJlNmZiIiBzdHJva2U9IiMyZjZmZTAiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIzMzQiIHk9IjgyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFmMjczMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L6T5Ye6PC90ZXh0Pgo8dGV4dCB4PSIzMzQiIHk9IjEwNiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJmNmZlMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTA8L3RleHQ+CjxwYXRoIGQ9Ik0xMTggODcgSDE0OCIgc3Ryb2tlPSIjN2E4YWEwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTI1MiA4NyBIMjgyIiBzdHJva2U9IiM3YThhYTAiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=",
+                  "masks": [
+                    {
+                      "x": 12,
+                      "y": 55,
+                      "w": 17,
+                      "h": 22
+                    },
+                    {
+                      "x": 78,
+                      "y": 55,
+                      "w": 12,
+                      "h": 22
+                    }
+                  ],
+                  "note": "MNIST 全连接：输入 784（28×28 展平）→ 输出 10（类别数）。"
+                }
+              ],
+              "questions": []
             }
           ]
         }

@@ -209,6 +209,61 @@ export const TapHint = (p: IconProps) => (
   </Svg>
 )
 
+export const Volume = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M11 4.7 6.7 8H3v8h3.7l4.3 3.3z" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+    <path d="M19 5a9 9 0 0 1 0 14" />
+  </Svg>
+)
+
+export const Play = (p: IconProps) => (
+  <Svg fill="currentColor" strokeWidth={1} {...p}>
+    <path d="M6 3.5v17a1 1 0 0 0 1.5.87l13-8.5a1 1 0 0 0 0-1.74l-13-8.5A1 1 0 0 0 6 3.5z" />
+  </Svg>
+)
+
+export const Search = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </Svg>
+)
+
+export const Inbox = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+  </Svg>
+)
+
+export const Funnel = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M22 3H2l8 9.46V19l4 2v-8.54z" />
+  </Svg>
+)
+
+export const Undo = (p: IconProps) => (
+  <Svg strokeWidth={2.2} {...p}>
+    <path d="M3 7v6h6" />
+    <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+  </Svg>
+)
+
+export const Calendar = (p: IconProps) => (
+  <Svg {...p}>
+    <rect width="18" height="18" x="3" y="4" rx="2" />
+    <path d="M3 10h18M8 2v4M16 2v4" />
+  </Svg>
+)
+
+export const AlertTriangle = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z" />
+    <path d="M12 9v4M12 17h.01" />
+  </Svg>
+)
+
 // 学科 → 图标 + 点缀色 token 类名映射
 export type DeckVisual = {
   Icon: (p: IconProps) => JSX.Element

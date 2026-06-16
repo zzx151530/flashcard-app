@@ -8,7 +8,11 @@ import Review from './screens/Review'
 import Quiz from './screens/Quiz'
 import WrongAnswers from './screens/WrongAnswers'
 import WrongDetail from './screens/WrongDetail'
+import WrongReview from './screens/WrongReview'
 import Stats from './screens/Stats'
+import Search from './screens/Search'
+import CustomStudy from './screens/CustomStudy'
+import Inbox from './screens/Inbox'
 
 function Splash() {
   return (
@@ -38,8 +42,12 @@ export default function App() {
         <Route path="/review" element={<Review />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/wrong" element={<WrongAnswers />} />
+        <Route path="/wrong-review" element={<WrongReview />} />
         <Route path="/wrong/:id" element={<WrongDetail />} />
         <Route path="/stats" element={<Stats />} />
+        <Route path="/search" element={<Search />} />
+        <Route path="/custom" element={<CustomStudy />} />
+        <Route path="/inbox" element={<Inbox />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Toast />

@@ -1,6 +1,6 @@
 // IndexedDB 封装（idb）—— 存令牌设置、内容缓存、进度工作副本，保证离线可用。
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import type { Content, Progress, Settings } from '../types'
+import type { Content, InboxItem, Progress, Settings } from '../types'
 
 interface EchoDB extends DBSchema {
   kv: {
@@ -47,3 +47,8 @@ export const dbGetProgress = () => get<Progress>('progress')
 export const dbSetProgress = (p: Progress) => set('progress', p)
 export const dbGetProgressSha = () => get<string | undefined>('progressSha')
 export const dbSetProgressSha = (sha: string | undefined) => set('progressSha', sha)
+
+export const dbGetInbox = () => get<InboxItem[]>('inbox')
+export const dbSetInbox = (i: InboxItem[]) => set('inbox', i)
+export const dbGetInboxSha = () => get<string | undefined>('inboxSha')
+export const dbSetInboxSha = (sha: string | undefined) => set('inboxSha', sha)
