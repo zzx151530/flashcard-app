@@ -227,17 +227,6 @@ export default function Review() {
                 )}
               </div>
 
-              {/* 左右评分图例 */}
-              <div className="mt-4 flex items-center justify-between border-t border-divider pt-[16px]">
-                <span className="flex items-center gap-[6px]">
-                  <span className="text-[17px] font-bold text-good">←</span>
-                  <span className="text-[13px] font-semibold text-text2">认识</span>
-                </span>
-                <span className="flex items-center gap-[6px]">
-                  <span className="text-[13px] font-semibold text-text2">不认识</span>
-                  <span className="text-[17px] font-bold text-primary">→</span>
-                </span>
-              </div>
             </div>
 
             {/* 方向叠层 */}
@@ -247,18 +236,36 @@ export default function Review() {
         )}
       </div>
 
-      {/* 底部 */}
-      <div className="flex flex-shrink-0 justify-center px-5 pb-[30px] pt-[14px]">
-        {!isCustom && (
-          <button
-            onClick={moreNew}
-            className="inline-flex items-center gap-[7px] rounded-md bg-transparent px-[18px] py-[11px] text-text2 transition-colors hover:bg-surface2"
-          >
-            <Plus size={17} className="text-text2" />
-            <span className="text-[14px] font-semibold">再来一组新知识点</span>
-          </button>
-        )}
-      </div>
+      {/* 底部：可直接点击的认识 / 不认识（同时仍支持左右滑） */}
+      {!done && (
+        <div className="flex flex-shrink-0 flex-col items-center gap-2 px-4 pb-[26px] pt-2">
+          <div className="flex w-full gap-3">
+            <button
+              onClick={() => void commit('left')}
+              className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-[14px] border-[1.5px] border-good bg-good/10 text-[16px] font-bold text-good-ink"
+            >
+              <Check size={19} className="text-good" />
+              认识
+            </button>
+            <button
+              onClick={() => void commit('right')}
+              className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-[14px] bg-primary-solid text-[16px] font-bold text-white shadow-cta"
+            >
+              <Refresh size={18} className="text-white" />
+              不认识
+            </button>
+          </div>
+          {!isCustom && (
+            <button
+              onClick={moreNew}
+              className="inline-flex items-center gap-[6px] rounded-md bg-transparent px-3 py-[6px] text-text3 transition-colors hover:bg-surface2"
+            >
+              <Plus size={15} className="text-text3" />
+              <span className="text-[13px] font-medium">再来一组新知识点</span>
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

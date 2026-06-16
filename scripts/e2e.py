@@ -59,9 +59,14 @@ with sync_playwright() as p:
     # 右滑 = 需要复习
     r0, r1 = swipe_and_wait(page, 180)
     check("右滑(需复习)推进一张", r1 == r0 - 1, f"{r0}->{r1}")
-    # 左滑 = 已经会了
+    # 左滑 = 认识
     r0, r1 = swipe_and_wait(page, -180)
-    check("左滑(已会)推进一张", r1 == r0 - 1, f"{r0}->{r1}")
+    check("左滑(认识)推进一张", r1 == r0 - 1, f"{r0}->{r1}")
+    # 直接点击「不认识」按钮也能评分
+    r0 = remaining(page)
+    page.get_by_role("button", name="不认识").click()
+    page.wait_for_timeout(500)
+    check("点击「不认识」按钮推进", remaining(page) == r0 - 1, f"{r0}->{remaining(page)}")
     # 纵向拖动不评分（留给滚动）
     r0 = remaining(page)
     drag(page, 0, 240)

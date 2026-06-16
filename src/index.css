@@ -95,13 +95,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html,
-body,
-#root {
+html {
   height: 100%;
 }
 
+/* 整页固定：本身不滚动、不橡皮筋越界；滚动只发生在内部容器 */
 body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
   margin: 0;
   background: oklch(var(--bg));
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC',
@@ -109,23 +112,25 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   color: oklch(var(--text-1));
-  overscroll-behavior-y: none;
 }
 
-/* 应用主容器：移动端满屏，大屏居中显示成 390 宽的“竖屏” */
+/* 应用主容器：移动端满屏，大屏居中显示成竖屏 */
 #root {
+  height: 100%;
+  width: 100%;
   display: flex;
   justify-content: center;
   background: oklch(var(--bg));
 }
 
-/* 细滚动条隐藏，贴近原生 App 观感 */
+/* 细滚动条隐藏；内部滚动到顶/到底即止，不向外链式滚动或弹动 */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  overscroll-behavior: contain;
 }
 
 @keyframes echo-fade-in {
