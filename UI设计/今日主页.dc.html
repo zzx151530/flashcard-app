@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background: oklch(0.93 0.004 255);
+  }
+  button { font-family: inherit; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</helmet>
+
+<div style="min-height: 100vh; background: oklch(0.93 0.004 255); padding: 48px 40px 80px; display: flex; flex-direction: column; align-items: center; gap: 28px; position: absolute; left: 52px; top: 4px">
+
+  <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
+    <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.56 0.145 254);">学习小卡 · 学习 Tab</span>
+    <h1 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">今日主页 · Home</h1>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,auto);gap:36px;align-items:start;">
+
+    <!-- ============================ LIGHT ============================ -->
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">浅色 LIGHT</span>
+      <div style="width:390px;height:838px;background:oklch(0.985 0.002 255);border:1px solid oklch(0.915 0.005 255);border-radius:42px;box-shadow:0 20px 60px oklch(0.2 0.01 260 / 0.14);overflow:hidden;display:flex;flex-direction:column;">
+
+        <!-- status bar -->
+        <div style="height:50px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;">
+          <span style="font-size:14px;font-weight:700;color:oklch(0.255 0.012 260);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="oklch(0.255 0.012 260)"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="22" height="12" viewBox="0 0 24 13" fill="none"><rect x="0.5" y="0.5" width="20" height="12" rx="3" stroke="oklch(0.255 0.012 260)" opacity="0.4"></rect><rect x="2" y="2" width="15" height="9" rx="1.5" fill="oklch(0.255 0.012 260)"></rect><rect x="21.5" y="4" width="1.8" height="5" rx="0.9" fill="oklch(0.255 0.012 260)" opacity="0.4"></rect></svg>
+          </div>
+        </div>
+
+        <!-- scroll content -->
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;padding:8px 20px 0;gap:22px;">
+
+          <!-- greeting -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="font-size:13px;font-weight:600;color:oklch(0.50 0.012 260);">6 月 16 日 · 周一</span>
+                <span style="font-size:26px;font-weight:800;color:oklch(0.255 0.012 260);letter-spacing:-0.02em;">晚上好</span>
+              </div>
+              <div style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 9px;border-radius:999px;background:oklch(0.70 0.155 60 / 0.12);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="oklch(0.70 0.155 60)" stroke="oklch(0.70 0.155 60)" stroke-width="1.2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+                <span style="font-size:13px;font-weight:700;color:oklch(0.55 0.14 55);">连续 12 天</span>
+              </div>
+            </div>
+            <!-- due hero -->
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              
+              <span style="font-size:60px;font-weight:800;line-height:0.9;color:oklch(0.56 0.145 254);letter-spacing:-0.03em;">42</span><div style="display:flex;flex-direction:column;gap:2px;padding-bottom:4px;">
+                <span style="font-size: 16px; font-weight: 700; color: oklch(0.255 0.012 260); font-family: inherit">张卡片今日待复习</span>
+                <span style="font-size:13px;font-weight:500;color:oklch(0.50 0.012 260);">含 14 张新卡 · 已复习 8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- subject list -->
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.64 0.010 260);padding-left:2px;">今日学科</span>
+
+            <!-- 英语语法 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,box-shadow .15s;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);" style-hover="box-shadow:0 4px 14px oklch(0.2 0.01 260 / 0.08);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.56 0.145 254 / 0.12);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.145 254)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.255 0.012 260);">英语语法</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">到期 12</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.965 0.004 255);color:oklch(0.50 0.012 260);">新卡 5</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+
+            <!-- 英语短语 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,box-shadow .15s;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);" style-hover="box-shadow:0 4px 14px oklch(0.2 0.01 260 / 0.08);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.56 0.13 300 / 0.12);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.13 300)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.255 0.012 260);">英语短语</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">到期 8</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.965 0.004 255);color:oklch(0.50 0.012 260);">新卡 6</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+
+            <!-- Python 语法 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,box-shadow .15s;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);" style-hover="box-shadow:0 4px 14px oklch(0.2 0.01 260 / 0.08);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.66 0.13 70 / 0.14);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.58 0.12 70)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"></path><path d="M12 19h8"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.255 0.012 260);">Python 语法</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">到期 15</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.965 0.004 255);color:oklch(0.64 0.010 260);">新卡 0</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+
+            <!-- PyTorch 语法 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,box-shadow .15s;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);" style-hover="box-shadow:0 4px 14px oklch(0.2 0.01 260 / 0.08);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.62 0.11 195 / 0.14);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="oklch(0.55 0.10 195)" stroke="oklch(0.55 0.10 195)" stroke-width="1.1"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.255 0.012 260);">PyTorch 语法</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">到期 7</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.965 0.004 255);color:oklch(0.50 0.012 260);">新卡 3</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+          </div>
+
+          <div style="flex:1;"></div>
+
+          <!-- main CTA -->
+          <button style="flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:none;border-radius:13px;background:oklch(0.56 0.145 254);cursor:pointer;box-shadow:0 6px 18px oklch(0.56 0.145 254 / 0.32);transition:background .15s,transform .1s;margin-bottom:14px;" style-hover="background:oklch(0.52 0.15 254);" style-active="background:oklch(0.50 0.15 254);transform:translateY(1px);">
+            <span style="font-size:17px;font-weight:700;color:#fff;">开始今日复习</span>
+            <span style="font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,0.22);padding:2px 9px;border-radius:999px;">42</span>
+          </button>
+        </div>
+
+        <!-- tab bar -->
+        <div style="flex-shrink:0;border-top:1px solid oklch(0.915 0.005 255);background:#fff;padding:9px 14px 24px;display:flex;justify-content:space-between;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.145 254)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span style="font-size:11px;font-weight:700;color:oklch(0.56 0.145 254);">学习</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.64 0.010 260);">刷题</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><div style="position:relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22V15"></path></svg><span style="position:absolute;top:-5px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:oklch(0.605 0.205 27);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;">8</span></div><span style="font-size:11px;font-weight:500;color:oklch(0.64 0.010 260);">错题</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-4"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.64 0.010 260);">统计</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ DARK ============================ -->
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">深色 DARK</span>
+      <div style="width:390px;height:838px;background:oklch(0.175 0.006 260);border:1px solid oklch(0.32 0.009 260);border-radius:42px;box-shadow:0 20px 60px oklch(0.1 0.01 260 / 0.55);overflow:hidden;display:flex;flex-direction:column;">
+
+        <!-- status bar -->
+        <div style="height:50px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;">
+          <span style="font-size:14px;font-weight:700;color:oklch(0.965 0.003 260);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="oklch(0.965 0.003 260)"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="22" height="12" viewBox="0 0 24 13" fill="none"><rect x="0.5" y="0.5" width="20" height="12" rx="3" stroke="oklch(0.965 0.003 260)" opacity="0.4"></rect><rect x="2" y="2" width="15" height="9" rx="1.5" fill="oklch(0.965 0.003 260)"></rect><rect x="21.5" y="4" width="1.8" height="5" rx="0.9" fill="oklch(0.965 0.003 260)" opacity="0.4"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;padding:8px 20px 0;gap:22px;">
+
+          <!-- greeting -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="font-size:13px;font-weight:600;color:oklch(0.73 0.007 260);">6 月 16 日 · 周一</span>
+                <span style="font-size:26px;font-weight:800;color:oklch(0.965 0.003 260);letter-spacing:-0.02em;">晚上好</span>
+              </div>
+              <div style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 9px;border-radius:999px;background:oklch(0.70 0.155 60 / 0.18);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="oklch(0.74 0.15 62)" stroke="oklch(0.74 0.15 62)" stroke-width="1.2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+                <span style="font-size:13px;font-weight:700;color:oklch(0.80 0.13 62);">连续 12 天</span>
+              </div>
+            </div>
+            <!-- due hero -->
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span style="font-size:60px;font-weight:800;line-height:0.9;color:oklch(0.68 0.14 254);letter-spacing:-0.03em;">42</span>
+              <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:4px;">
+                <span style="font-size: 16px; font-weight: 700; color: oklch(0.965 0.003 260); font-family: inherit">张卡片今日待复习</span>
+                <span style="font-size:13px;font-weight:500;color:oklch(0.73 0.007 260);">含 14 张新卡 · 已复习 8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- subject list -->
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.56 0.007 260);padding-left:2px;">今日学科</span>
+
+            <!-- 英语语法 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,background .15s;" style-hover="background:oklch(0.25 0.008 260);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.68 0.14 254 / 0.18);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.68 0.14 254)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.965 0.003 260);">英语语法</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.68 0.14 254 / 0.18);color:oklch(0.74 0.13 254);">到期 12</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.255 0.008 260);color:oklch(0.73 0.007 260);">新卡 5</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+
+            <!-- 英语短语 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,background .15s;" style-hover="background:oklch(0.25 0.008 260);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.62 0.13 300 / 0.20);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.70 0.12 300)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.965 0.003 260);">英语短语</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.68 0.14 254 / 0.18);color:oklch(0.74 0.13 254);">到期 8</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.255 0.008 260);color:oklch(0.73 0.007 260);">新卡 6</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+
+            <!-- Python 语法 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,background .15s;" style-hover="background:oklch(0.25 0.008 260);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.70 0.13 70 / 0.20);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.76 0.12 72)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"></path><path d="M12 19h8"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.965 0.003 260);">Python 语法</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.68 0.14 254 / 0.18);color:oklch(0.74 0.13 254);">到期 15</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.255 0.008 260);color:oklch(0.56 0.007 260);">新卡 0</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+
+            <!-- PyTorch 语法 -->
+            <button style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s,background .15s;" style-hover="background:oklch(0.25 0.008 260);" style-active="transform:scale(0.985);">
+              <div style="width:44px;height:44px;flex-shrink:0;border-radius:12px;background:oklch(0.68 0.11 195 / 0.20);display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="oklch(0.72 0.10 195)" stroke="oklch(0.72 0.10 195)" stroke-width="1.1"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;min-width:0;">
+                <span style="font-size:16px;font-weight:700;color:oklch(0.965 0.003 260);">PyTorch 语法</span>
+                <div style="display:flex;gap:7px;">
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.68 0.14 254 / 0.18);color:oklch(0.74 0.13 254);">到期 7</span>
+                  <span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:oklch(0.255 0.008 260);color:oklch(0.73 0.007 260);">新卡 3</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+          </div>
+
+          <div style="flex:1;"></div>
+
+          <!-- main CTA -->
+          <button style="flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:none;border-radius:13px;background:oklch(0.56 0.145 254);cursor:pointer;box-shadow:0 6px 20px oklch(0.56 0.145 254 / 0.45);transition:background .15s,transform .1s;margin-bottom:14px;" style-hover="background:oklch(0.60 0.15 254);" style-active="background:oklch(0.52 0.15 254);transform:translateY(1px);">
+            <span style="font-size:17px;font-weight:700;color:#fff;">开始今日复习</span>
+            <span style="font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,0.24);padding:2px 9px;border-radius:999px;">42</span>
+          </button>
+        </div>
+
+        <!-- tab bar -->
+        <div style="flex-shrink:0;border-top:1px solid oklch(0.32 0.009 260);background:oklch(0.20 0.007 260);padding:9px 14px 24px;display:flex;justify-content:space-between;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.68 0.14 254)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span style="font-size:11px;font-weight:700;color:oklch(0.68 0.14 254);">学习</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.56 0.007 260);">刷题</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><div style="position:relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22V15"></path></svg><span style="position:absolute;top:-5px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:oklch(0.66 0.19 27);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid oklch(0.20 0.007 260);">8</span></div><span style="font-size:11px;font-weight:500;color:oklch(0.56 0.007 260);">错题</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-4"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.56 0.007 260);">统计</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

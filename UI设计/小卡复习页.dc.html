@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    background: oklch(0.93 0.004 255);
+  }
+  button { font-family: inherit; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</helmet>
+
+<div style="min-height:100vh;background:oklch(0.93 0.004 255);padding:48px 40px 80px;display:flex;flex-direction:column;align-items:center;gap:28px;">
+
+  <div style="display:flex;flex-direction:column;gap:4px;align-items:center;">
+    <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.56 0.145 254);">学习小卡 · 核心复习</span>
+    <h1 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">小卡复习页 · Review</h1>
+    <p style="font-size:13px;color:oklch(0.50 0.012 260);margin-top:2px;">浅色卡片可交互：点击翻面 → 翻面后向四个方向拖动评分</p>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:36px;align-items:start;">
+
+    <!-- ============================ LIGHT · INTERACTIVE ============================ -->
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">浅色 LIGHT · 可交互</span>
+      <div style="width:390px;height:838px;background:oklch(0.985 0.002 255);border:1px solid oklch(0.915 0.005 255);border-radius:42px;box-shadow:0 20px 60px oklch(0.2 0.01 260 / 0.14);overflow:hidden;display:flex;flex-direction:column;">
+
+        <div style="height:50px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;">
+          <span style="font-size:14px;font-weight:700;color:oklch(0.255 0.012 260);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="oklch(0.255 0.012 260)"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="22" height="12" viewBox="0 0 24 13" fill="none"><rect x="0.5" y="0.5" width="20" height="12" rx="3" stroke="oklch(0.255 0.012 260)" opacity="0.4"></rect><rect x="2" y="2" width="15" height="9" rx="1.5" fill="oklch(0.255 0.012 260)"></rect></svg>
+          </div>
+        </div>
+
+        <!-- top bar: close + remaining + progress -->
+        <div style="flex-shrink:0;padding:6px 20px 14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.50 0.012 260)" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            <span style="font-size:13px;font-weight:700;color:oklch(0.50 0.012 260);">本轮剩余 <span style="color:oklch(0.255 0.012 260);">{{ remaining }}</span></span>
+          </div>
+          <div style="height:5px;border-radius:999px;background:oklch(0.915 0.005 255);overflow:hidden;">
+            <div style="height:100%;border-radius:999px;background:oklch(0.56 0.145 254);transition:width .3s ease;width:{{ pct }};"></div>
+          </div>
+        </div>
+
+        <!-- card stage -->
+        <div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 30px;">
+          <!-- stack edges -->
+          <div style="position:absolute;width:300px;height:412px;border-radius:20px;background:#fff;border:1px solid oklch(0.915 0.005 255);transform:translateY(26px) scale(0.92);box-shadow:0 4px 16px oklch(0.2 0.01 260 / 0.05);"></div>
+          <div style="position:absolute;width:312px;height:416px;border-radius:20px;background:#fff;border:1px solid oklch(0.915 0.005 255);transform:translateY(13px) scale(0.96);box-shadow:0 4px 16px oklch(0.2 0.01 260 / 0.06);"></div>
+
+          <!-- draggable card -->
+          <div ref="{{ cardRef }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onClick="{{ onFlip }}" style="position:relative;width:324px;height:430px;perspective:1400px;cursor:pointer;touch-action:none;transition:transform .28s cubic-bezier(.22,1,.36,1);">
+            <div ref="{{ flipRef }}" style="position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);">
+
+              <!-- FRONT -->
+              <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;box-shadow:0 12px 34px oklch(0.2 0.01 260 / 0.10);padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="align-self:flex-start;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">{{ tag }}</span>
+                <div style="font-size:25px;font-weight:700;line-height:1.5;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">{{ before }}<span style="display:inline-block;min-width:62px;border-bottom:2.5px solid oklch(0.56 0.145 254);color:oklch(0.56 0.145 254);text-align:center;">{{ blank }}</span>{{ after }}</div>
+                <div style="display:flex;justify-content:center;"><span style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:oklch(0.965 0.004 255);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="oklch(0.50 0.012 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.2V6a2 2 0 1 1 4 0v5.2"></path><path d="M13 7a2 2 0 1 1 4 0v6a7 7 0 0 1-7 7 5 5 0 0 1-5-5c0-1 .5-2 1.5-2.5"></path></svg><span style="font-size:13px;font-weight:600;color:oklch(0.50 0.012 260);">点击翻面看答案</span></span></div>
+              </div>
+
+              <!-- BACK -->
+              <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;box-shadow:0 12px 34px oklch(0.2 0.01 260 / 0.10);padding:24px;display:flex;flex-direction:column;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">{{ tag }}</span>
+                </div>
+                <div style="margin-top:14px;font-size:14px;font-weight:500;color:oklch(0.64 0.010 260);">{{ full }}</div>
+                <div style="margin-top:18px;font-size:34px;font-weight:800;letter-spacing:-0.02em;color:oklch(0.56 0.145 254);">{{ answer }}</div>
+                <div style="margin-top:12px;font-size:15px;line-height:1.65;color:oklch(0.50 0.012 260);flex:1;">{{ expl }}</div>
+                <!-- scoring legend -->
+                <div style="border-top:1px solid oklch(0.965 0.004 255);padding-top:14px;display:flex;flex-direction:column;gap:9px;">
+                  <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.64 0.010 260);text-align:center;">拖动卡片评分</span>
+                  <div style="display:flex;justify-content:space-between;gap:6px;">
+                    <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.605 0.205 27);">←</span><span style="font-size:11px;font-weight:600;color:oklch(0.50 0.012 260);">重来</span></span>
+                    <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.70 0.155 60);">↓</span><span style="font-size:11px;font-weight:600;color:oklch(0.50 0.012 260);">有点难</span></span>
+                    <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.66 0.15 152);">→</span><span style="font-size:11px;font-weight:600;color:oklch(0.50 0.012 260);">记住了</span></span>
+                    <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.66 0.135 232);">↑</span><span style="font-size:11px;font-weight:600;color:oklch(0.50 0.012 260);">太简单</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- direction overlays -->
+            <div ref="{{ ovR }}" style="position:absolute;inset:0;border-radius:20px;background:oklch(0.66 0.15 152 / 0.88);display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;border:3px solid oklch(0.66 0.15 152);"><span style="font-size:30px;font-weight:800;color:#fff;">记住了</span><span style="font-size:30px;color:#fff;">→</span></div>
+            <div ref="{{ ovL }}" style="position:absolute;inset:0;border-radius:20px;background:oklch(0.605 0.205 27 / 0.88);display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;border:3px solid oklch(0.605 0.205 27);"><span style="font-size:30px;color:#fff;">←</span><span style="font-size:30px;font-weight:800;color:#fff;">重来</span></div>
+            <div ref="{{ ovU }}" style="position:absolute;inset:0;border-radius:20px;background:oklch(0.66 0.135 232 / 0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;pointer-events:none;border:3px solid oklch(0.66 0.135 232);"><span style="font-size:30px;color:#fff;">↑</span><span style="font-size:30px;font-weight:800;color:#fff;">太简单</span></div>
+            <div ref="{{ ovD }}" style="position:absolute;inset:0;border-radius:20px;background:oklch(0.70 0.155 60 / 0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;pointer-events:none;border:3px solid oklch(0.70 0.155 60);"><span style="font-size:30px;font-weight:800;color:#fff;">有点难</span><span style="font-size:30px;color:#fff;">↓</span></div>
+          </div>
+        </div>
+
+        <!-- bottom secondary -->
+        <div style="flex-shrink:0;padding:14px 20px 30px;display:flex;justify-content:center;">
+          <button style="display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border:none;border-radius:12px;background:transparent;color:oklch(0.50 0.012 260);cursor:pointer;transition:background .15s;" style-hover="background:oklch(0.965 0.004 255);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="oklch(0.50 0.012 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+            <span style="font-size:14px;font-weight:600;">再来一组新卡</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ DARK · STATIC (BACK) ============================ -->
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">深色 DARK · 背面</span>
+      <div style="width:390px;height:838px;background:oklch(0.175 0.006 260);border:1px solid oklch(0.32 0.009 260);border-radius:42px;box-shadow:0 20px 60px oklch(0.1 0.01 260 / 0.55);overflow:hidden;display:flex;flex-direction:column;">
+
+        <div style="height:50px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;">
+          <span style="font-size:14px;font-weight:700;color:oklch(0.965 0.003 260);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="oklch(0.965 0.003 260)"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="22" height="12" viewBox="0 0 24 13" fill="none"><rect x="0.5" y="0.5" width="20" height="12" rx="3" stroke="oklch(0.965 0.003 260)" opacity="0.4"></rect><rect x="2" y="2" width="15" height="9" rx="1.5" fill="oklch(0.965 0.003 260)"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex-shrink:0;padding:6px 20px 14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.73 0.007 260)" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            <span style="font-size:13px;font-weight:700;color:oklch(0.73 0.007 260);">本轮剩余 <span style="color:oklch(0.965 0.003 260);">12</span></span>
+          </div>
+          <div style="height:5px;border-radius:999px;background:oklch(0.32 0.009 260);overflow:hidden;"><div style="height:100%;width:40%;border-radius:999px;background:oklch(0.68 0.14 254);"></div></div>
+        </div>
+
+        <div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 30px;">
+          <div style="position:absolute;width:300px;height:412px;border-radius:20px;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);transform:translateY(26px) scale(0.92);"></div>
+          <div style="position:absolute;width:312px;height:416px;border-radius:20px;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);transform:translateY(13px) scale(0.96);"></div>
+
+          <div style="position:relative;width:324px;height:430px;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:20px;box-shadow:0 12px 34px oklch(0.1 0.01 260 / 0.4);padding:24px;display:flex;flex-direction:column;">
+            <span style="align-self:flex-start;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;background:oklch(0.68 0.14 254 / 0.18);color:oklch(0.74 0.13 254);">英语语法 · 时态</span>
+            <div style="margin-top:14px;font-size:14px;font-weight:500;color:oklch(0.56 0.007 260);">I have lived here since 2020.</div>
+            <div style="margin-top:18px;font-size:34px;font-weight:800;letter-spacing:-0.02em;color:oklch(0.68 0.14 254);">have lived</div>
+            <div style="margin-top:12px;font-size:15px;line-height:1.65;color:oklch(0.73 0.007 260);flex:1;">现在完成时（present perfect），表示从过去持续到现在，常配 since / for。</div>
+            <div style="border-top:1px solid oklch(0.32 0.009 260);padding-top:14px;display:flex;flex-direction:column;gap:9px;">
+              <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.56 0.007 260);text-align:center;">拖动卡片评分</span>
+              <div style="display:flex;justify-content:space-between;gap:6px;">
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.66 0.19 27);">←</span><span style="font-size:11px;font-weight:600;color:oklch(0.73 0.007 260);">重来</span></span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.74 0.15 62);">↓</span><span style="font-size:11px;font-weight:600;color:oklch(0.73 0.007 260);">有点难</span></span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.70 0.15 152);">→</span><span style="font-size:11px;font-weight:600;color:oklch(0.73 0.007 260);">记住了</span></span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:15px;font-weight:700;color:oklch(0.72 0.13 232);">↑</span><span style="font-size:11px;font-weight:600;color:oklch(0.73 0.007 260);">太简单</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex-shrink:0;padding:14px 20px 30px;display:flex;justify-content:center;">
+          <button style="display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border:none;border-radius:12px;background:transparent;color:oklch(0.73 0.007 260);cursor:pointer;transition:background .15s;" style-hover="background:oklch(0.255 0.008 260);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="oklch(0.73 0.007 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+            <span style="font-size:14px;font-weight:600;">再来一组新卡</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ SWIPING SNAPSHOT (RIGHT → GREEN) ============================ -->
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">滑动中 · 右滑「记住了」</span>
+      <div style="width:390px;height:838px;background:oklch(0.985 0.002 255);border:1px solid oklch(0.915 0.005 255);border-radius:42px;box-shadow:0 20px 60px oklch(0.2 0.01 260 / 0.14);overflow:hidden;display:flex;flex-direction:column;">
+
+        <div style="height:50px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;">
+          <span style="font-size:14px;font-weight:700;color:oklch(0.255 0.012 260);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="oklch(0.255 0.012 260)"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="22" height="12" viewBox="0 0 24 13" fill="none"><rect x="0.5" y="0.5" width="20" height="12" rx="3" stroke="oklch(0.255 0.012 260)" opacity="0.4"></rect><rect x="2" y="2" width="15" height="9" rx="1.5" fill="oklch(0.255 0.012 260)"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex-shrink:0;padding:6px 20px 14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="oklch(0.50 0.012 260)" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            <span style="font-size:13px;font-weight:700;color:oklch(0.50 0.012 260);">本轮剩余 <span style="color:oklch(0.255 0.012 260);">12</span></span>
+          </div>
+          <div style="height:5px;border-radius:999px;background:oklch(0.915 0.005 255);overflow:hidden;"><div style="height:100%;width:40%;border-radius:999px;background:oklch(0.56 0.145 254);"></div></div>
+        </div>
+
+        <div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:0 30px;overflow:hidden;">
+          <!-- right edge green glow hint -->
+          <div style="position:absolute;right:0;top:0;bottom:0;width:120px;background:linear-gradient(to right, transparent, oklch(0.66 0.15 152 / 0.18));"></div>
+          <div style="position:absolute;width:300px;height:412px;border-radius:20px;background:#fff;border:1px solid oklch(0.915 0.005 255);transform:translateY(26px) scale(0.92);"></div>
+          <div style="position:absolute;width:312px;height:416px;border-radius:20px;background:#fff;border:1px solid oklch(0.915 0.005 255);transform:translateY(13px) scale(0.96);"></div>
+
+          <!-- card pushed right + rotated, green overlay revealed -->
+          <div style="position:relative;width:324px;height:430px;transform:translateX(76px) translateY(2px) rotate(7deg);box-shadow:0 18px 44px oklch(0.2 0.01 260 / 0.18);border-radius:20px;">
+            <!-- back face beneath -->
+            <div style="position:absolute;inset:0;background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;">
+              <span style="align-self:flex-start;font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;background:oklch(0.56 0.145 254 / 0.10);color:oklch(0.50 0.15 254);">英语语法 · 时态</span>
+              <div style="margin-top:14px;font-size:14px;font-weight:500;color:oklch(0.64 0.010 260);">I have lived here since 2020.</div>
+              <div style="margin-top:18px;font-size:34px;font-weight:800;color:oklch(0.56 0.145 254);">have lived</div>
+            </div>
+            <!-- green reveal overlay -->
+            <div style="position:absolute;inset:0;border-radius:20px;background:oklch(0.66 0.15 152 / 0.90);border:3px solid oklch(0.66 0.15 152);display:flex;align-items:center;justify-content:center;gap:12px;">
+              <span style="font-size:32px;font-weight:800;color:#fff;letter-spacing:-0.01em;">记住了</span>
+              <span style="font-size:32px;color:#fff;">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex-shrink:0;padding:14px 20px 30px;display:flex;justify-content:center;">
+          <button style="display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border:none;border-radius:12px;background:transparent;color:oklch(0.50 0.012 260);cursor:pointer;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="oklch(0.50 0.012 260)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
+            <span style="font-size:14px;font-weight:600;">再来一组新卡</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, remaining: 12, total: 20 };
+    this.flipped = false;
+    this.dragging = false;
+    this.start = { x: 0, y: 0 };
+    this.cardRef = React.createRef();
+    this.flipRef = React.createRef();
+    this.ovL = React.createRef();
+    this.ovR = React.createRef();
+    this.ovU = React.createRef();
+    this.ovD = React.createRef();
+    this.THRESH = 110;
+    this.cards = [
+      { tag: "英语语法 · 时态", before: "I ", blank: "_____", after: " (live) here since 2020.", full: "I have lived here since 2020.", answer: "have lived", expl: "现在完成时（present perfect），表示从过去持续到现在，常配 since / for。" },
+      { tag: "英语短语", before: "I ", blank: "_____", after: " an old friend yesterday.（碰巧遇到）", full: "I ran into an old friend yesterday.", answer: "ran into", expl: "短语动词 run into：偶然遇见某人 = meet by chance。" },
+      { tag: "PyTorch 语法", before: "optimizer.", blank: "________", after: "  # 梯度清零", full: "optimizer.zero_grad()", answer: "zero_grad()", expl: "每个训练步开始前清空梯度，否则梯度会在反向传播时累加。" }
+    ];
+  }
+
+  get card() { return this.cards[this.state.idx % this.cards.length]; }
+
+  setOverlays(dir, t) {
+    const map = { left: this.ovL, right: this.ovR, up: this.ovU, down: this.ovD };
+    ["left", "right", "up", "down"].forEach(d => {
+      const el = map[d].current;
+      if (el) el.style.opacity = d === dir ? String(t) : "0";
+    });
+  }
+
+  resolveDir(dx, dy) {
+    if (Math.abs(dx) > Math.abs(dy)) return { dir: dx > 0 ? "right" : "left", mag: Math.abs(dx) };
+    return { dir: dy > 0 ? "down" : "up", mag: Math.abs(dy) };
+  }
+
+  onFlip = () => {
+    if (this.flipped) return;
+    this.flipped = true;
+    if (this.flipRef.current) this.flipRef.current.style.transform = "rotateY(180deg)";
+  };
+
+  onDown = (e) => {
+    if (!this.flipped) return;
+    this.dragging = true;
+    this.start = { x: e.clientX, y: e.clientY };
+    const card = this.cardRef.current;
+    if (card) {
+      card.style.transition = "none";
+      try { card.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+  };
+
+  onMove = (e) => {
+    if (!this.dragging) return;
+    const dx = e.clientX - this.start.x;
+    const dy = e.clientY - this.start.y;
+    const card = this.cardRef.current;
+    if (!card) return;
+    card.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + (dx * 0.04) + "deg)";
+    const { dir, mag } = this.resolveDir(dx, dy);
+    this.setOverlays(dir, Math.min(mag / this.THRESH, 1) * 0.92);
+  };
+
+  onUp = (e) => {
+    if (!this.dragging) return;
+    this.dragging = false;
+    const dx = e.clientX - this.start.x;
+    const dy = e.clientY - this.start.y;
+    const card = this.cardRef.current;
+    if (!card) return;
+    const { dir, mag } = this.resolveDir(dx, dy);
+    if (mag >= this.THRESH) {
+      const offs = { left: ["-150%", "0", -18], right: ["150%", "0", 18], up: ["0", "-150%", 0], down: ["0", "150%", 0] }[dir];
+      card.style.transition = "transform .3s ease-in, opacity .3s ease-in";
+      card.style.transform = "translate(" + offs[0] + "," + offs[1] + ") rotate(" + offs[2] + "deg)";
+      card.style.opacity = "0";
+      this.setOverlays(dir, 0.92);
+      setTimeout(() => this.next(), 290);
+    } else {
+      card.style.transition = "transform .28s cubic-bezier(.22,1,.36,1)";
+      card.style.transform = "translate(0,0) rotate(0deg)";
+      this.setOverlays(null, 0);
+    }
+  };
+
+  next = () => {
+    this.flipped = false;
+    const card = this.cardRef.current;
+    const flip = this.flipRef.current;
+    this.setOverlays(null, 0);
+    if (flip) { flip.style.transition = "none"; flip.style.transform = "rotateY(0deg)"; }
+    if (card) { card.style.transition = "none"; card.style.transform = "translate(0,0) rotate(0deg)"; card.style.opacity = "1"; }
+    this.setState(s => ({ idx: s.idx + 1, remaining: Math.max(0, s.remaining - 1) }), () => {
+      requestAnimationFrame(() => {
+        if (flip) flip.style.transition = "transform .55s cubic-bezier(.4,0,.2,1)";
+        if (card) card.style.transition = "transform .28s cubic-bezier(.22,1,.36,1)";
+      });
+    });
+  };
+
+  renderVals() {
+    const c = this.card;
+    const done = this.state.total - this.state.remaining;
+    const pct = Math.max(0, Math.min(100, Math.round((done / this.state.total) * 100)));
+    return {
+      cardRef: this.cardRef, flipRef: this.flipRef,
+      ovL: this.ovL, ovR: this.ovR, ovU: this.ovU, ovD: this.ovD,
+      onDown: this.onDown, onMove: this.onMove, onUp: this.onUp, onFlip: this.onFlip,
+      tag: c.tag, before: c.before, blank: c.blank, after: c.after,
+      full: c.full, answer: c.answer, expl: c.expl,
+      remaining: this.state.remaining, pct: pct + "%"
+    };
+  }
+}
+</script>
+</body>
+</html>

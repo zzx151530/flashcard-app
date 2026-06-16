@@ -1,0 +1,264 @@
+{
+  "version": "2026.06.16-mock",
+  "decks": [
+    {
+      "id": "english-grammar",
+      "name": "英语语法",
+      "modules": [
+        {
+          "id": "mod-eg-tense",
+          "name": "时态",
+          "knowledgePoints": [
+            {
+              "id": "kp-eg-tense",
+              "name": "现在完成时",
+              "cards": [
+                {
+                  "id": "c-eg-1",
+                  "front": "I ___ here since 2020.",
+                  "back": "have lived",
+                  "note": "现在完成时（present perfect），表示从过去持续到现在，常配 since / for。"
+                },
+                {
+                  "id": "c-eg-2",
+                  "front": "She ___ to Paris twice.",
+                  "back": "has been",
+                  "note": "have/has been to 表示去过某地（经历）；have/has gone to 表示去了还没回来。"
+                },
+                {
+                  "id": "c-eg-3",
+                  "front": "They ___ dinner when I arrived.",
+                  "back": "were having",
+                  "note": "过去进行时，表示过去某一刻正在进行的动作。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-eg-1",
+                  "kpId": "kp-eg-tense",
+                  "type": "mcq",
+                  "stem": "Which is correct?",
+                  "options": ["I have went", "I have gone", "I has gone", "I gone"],
+                  "answer": 1,
+                  "explanation": "现在完成时为 have/has + 过去分词。go 的过去分词是 gone；went 是过去式，不能跟在 have 后；主语 I 用 have 而非 has。"
+                },
+                {
+                  "id": "q-eg-3",
+                  "kpId": "kp-eg-tense",
+                  "type": "mcq",
+                  "stem": "They ___ TV when I came in.",
+                  "options": ["watch", "watched", "were watching", "are watching"],
+                  "answer": 2,
+                  "explanation": "过去进行时 were watching 表示过去某一刻正在进行的动作。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mod-eg-prep",
+          "name": "介词",
+          "knowledgePoints": [
+            {
+              "id": "kp-eg-prep",
+              "name": "固定搭配介词",
+              "cards": [
+                {
+                  "id": "c-eg-4",
+                  "front": "She is good ___ math.",
+                  "back": "at",
+                  "note": "be good at sth 表示擅长某事，固定搭配，介词用 at；类似 be bad at、be skilled at。"
+                },
+                {
+                  "id": "c-eg-5",
+                  "front": "He arrived ___ the airport at noon.",
+                  "back": "at",
+                  "note": "到达较小地点用 arrive at；到达大地点/国家用 arrive in。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-eg-2",
+                  "kpId": "kp-eg-prep",
+                  "type": "cloze",
+                  "stem": "She is good ___ math.（介词）",
+                  "answer": ["at"],
+                  "explanation": "be good at sth 表示「擅长某事」，是固定搭配，介词用 at；类似 be bad at、be skilled at。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english-phrases",
+      "name": "英语短语",
+      "modules": [
+        {
+          "id": "mod-ep-verb",
+          "name": "动词短语",
+          "knowledgePoints": [
+            {
+              "id": "kp-ep-verb",
+              "name": "高频动词短语",
+              "cards": [
+                {
+                  "id": "c-ep-1",
+                  "front": "I ___ an old friend yesterday.",
+                  "back": "ran into",
+                  "note": "短语动词 run into：偶然遇见某人 = meet by chance。"
+                },
+                {
+                  "id": "c-ep-2",
+                  "front": "Please ___ the meeting to next week.",
+                  "back": "put off",
+                  "note": "put off 推迟 = postpone。"
+                },
+                {
+                  "id": "c-ep-3",
+                  "front": "He finally ___ smoking last year.",
+                  "back": "gave up",
+                  "note": "give up 放弃 / 戒掉。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-ep-1",
+                  "kpId": "kp-ep-verb",
+                  "type": "short",
+                  "stem": "用一句话解释短语 run into 的意思。",
+                  "answer": "偶然遇见某人（= meet by chance）。",
+                  "explanation": "run into sb：在没有计划的情况下碰巧遇见某人。"
+                },
+                {
+                  "id": "q-ep-2",
+                  "kpId": "kp-ep-verb",
+                  "type": "cloze",
+                  "stem": "Please ___ the meeting to next week.（推迟）",
+                  "answer": ["put off", "postpone"],
+                  "explanation": "put off = postpone，表示推迟。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python 语法",
+      "modules": [
+        {
+          "id": "mod-py-basic",
+          "name": "基础",
+          "knowledgePoints": [
+            {
+              "id": "kp-py-basic",
+              "name": "数据结构与内置函数",
+              "cards": [
+                {
+                  "id": "c-py-1",
+                  "front": "Use ___ to create an immutable sequence.",
+                  "back": "tuple",
+                  "note": "tuple 不可变，可作字典键、更省内存、读取略快。"
+                },
+                {
+                  "id": "c-py-2",
+                  "front": "___ comprehension builds a list concisely.",
+                  "back": "List",
+                  "note": "列表推导式：[x for x in iterable]。"
+                },
+                {
+                  "id": "c-py-3",
+                  "front": "Call ___ to get the length of a list.",
+                  "back": "len()",
+                  "note": "内置函数 len() 返回序列长度。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-py-1",
+                  "kpId": "kp-py-basic",
+                  "type": "short",
+                  "stem": "用一句话说明 Python 中 list 和 tuple 的核心区别。",
+                  "answer": "list 可变（mutable），tuple 不可变（immutable）。",
+                  "explanation": "list 是可变的，tuple 是不可变的。因此 tuple 可作字典键、更省内存、读取略快；list 适合需要增删改的场景。"
+                },
+                {
+                  "id": "q-py-2",
+                  "kpId": "kp-py-basic",
+                  "type": "mcq",
+                  "stem": "下列哪个会创建一个元组（tuple）？",
+                  "options": ["[1, 2, 3]", "{1, 2, 3}", "(1, 2, 3)", "{'a': 1}"],
+                  "answer": 2,
+                  "explanation": "圆括号 (1, 2, 3) 创建 tuple；方括号是 list，花括号视内容是 set 或 dict。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch 语法",
+      "modules": [
+        {
+          "id": "mod-pt-train",
+          "name": "训练循环",
+          "knowledgePoints": [
+            {
+              "id": "kp-pt-train",
+              "name": "梯度与反向传播",
+              "cards": [
+                {
+                  "id": "c-pt-1",
+                  "front": "optimizer.___   # 梯度清零",
+                  "back": "zero_grad()",
+                  "note": "每个训练步开始前清空梯度，否则梯度会在反向传播时累加。"
+                },
+                {
+                  "id": "c-pt-2",
+                  "front": "loss.___ computes gradients via autograd.",
+                  "back": "backward()",
+                  "note": "反向传播，自动求导计算各参数梯度。"
+                },
+                {
+                  "id": "c-pt-3",
+                  "front": "Wrap eval code in torch.___ to disable grad.",
+                  "back": "no_grad()",
+                  "note": "推理时关闭梯度跟踪，省显存、提速。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-pt-1",
+                  "kpId": "kp-pt-train",
+                  "type": "short",
+                  "stem": "optimizer.zero_grad() 的作用是什么？",
+                  "answer": "在每个训练步反向传播前清空上一步累积的梯度。",
+                  "explanation": "PyTorch 默认会累加梯度，因此每步需先 zero_grad()，否则梯度叠加会导致参数更新错误。"
+                },
+                {
+                  "id": "q-pt-2",
+                  "kpId": "kp-pt-train",
+                  "type": "mcq",
+                  "stem": "下面哪一步用于反向传播计算梯度？",
+                  "options": [
+                    "loss.backward()",
+                    "optimizer.step()",
+                    "model.eval()",
+                    "loss.item()"
+                  ],
+                  "answer": 0,
+                  "explanation": "loss.backward() 触发 autograd 反向传播；optimizer.step() 用计算好的梯度更新参数。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   设计 token —— 取自《学习小卡 · 设计系统》。
+   仅存 oklch 的 "L C H" 三元组，配合 tailwind 的 oklch(var() / <alpha>)。
+   浅色为基准，深色在 prefers-color-scheme:dark 下整体翻转。
+   ============================================================ */
+:root {
+  /* 中性 · 浅色 */
+  --bg: 0.985 0.002 255;
+  --surface: 1 0 0;
+  --surface-2: 0.965 0.004 255;
+  --border: 0.915 0.005 255;
+  --divider: 0.965 0.004 255;
+  --field: 0.965 0.004 255;
+  --text-1: 0.255 0.012 260;
+  --text-2: 0.50 0.012 260;
+  --text-3: 0.64 0.010 260;
+  --tabbar: 1 0 0;
+
+  /* 主色 · 沉稳蓝 */
+  --primary: 0.56 0.145 254;
+  --primary-ink: 0.50 0.15 254;
+  --primary-solid: 0.56 0.145 254;
+
+  /* 四向评分语义色 */
+  --again: 0.605 0.205 27;
+  --again-ink: 0.55 0.18 27;
+  --hard: 0.70 0.155 60;
+  --good: 0.66 0.15 152;
+  --good-ink: 0.44 0.13 152;
+  --easy: 0.66 0.135 232;
+
+  /* 学科点缀色 */
+  --violet: 0.56 0.13 300;
+  --amber: 0.58 0.12 70;
+  --teal: 0.55 0.10 195;
+
+  /* 热力图 5 档（蓝） */
+  --heat-0: 0.94 0.004 255;
+  --heat-1: 0.85 0.06 254;
+  --heat-2: 0.72 0.11 254;
+  --heat-3: 0.62 0.14 254;
+  --heat-4: 0.50 0.16 254;
+
+  --switch-off: 0.90 0.005 260;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 中性 · 深色 */
+    --bg: 0.175 0.006 260;
+    --surface: 0.215 0.007 260;
+    --surface-2: 0.255 0.008 260;
+    --border: 0.32 0.009 260;
+    --divider: 0.30 0.008 260;
+    --field: 0.215 0.007 260;
+    --text-1: 0.965 0.003 260;
+    --text-2: 0.73 0.007 260;
+    --text-3: 0.56 0.007 260;
+    --tabbar: 0.20 0.007 260;
+
+    --primary: 0.68 0.14 254;
+    --primary-ink: 0.74 0.13 254;
+    --primary-solid: 0.56 0.145 254;
+
+    --again: 0.66 0.19 27;
+    --again-ink: 0.74 0.16 27;
+    --hard: 0.74 0.15 62;
+    --good: 0.70 0.15 152;
+    --good-ink: 0.80 0.13 152;
+    --easy: 0.72 0.13 232;
+
+    --violet: 0.70 0.12 300;
+    --amber: 0.76 0.12 72;
+    --teal: 0.72 0.10 195;
+
+    --heat-0: 0.255 0.008 260;
+    --heat-1: 0.34 0.06 254;
+    --heat-2: 0.45 0.10 254;
+    --heat-3: 0.57 0.13 254;
+    --heat-4: 0.70 0.14 254;
+
+    --switch-off: 0.34 0.008 260;
+
+    color-scheme: dark;
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: oklch(var(--bg));
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: oklch(var(--text-1));
+  overscroll-behavior-y: none;
+}
+
+/* 应用主容器：移动端满屏，大屏居中显示成 390 宽的“竖屏” */
+#root {
+  display: flex;
+  justify-content: center;
+  background: oklch(var(--bg));
+}
+
+/* 细滚动条隐藏，贴近原生 App 观感 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes echo-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: echo-fade-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}

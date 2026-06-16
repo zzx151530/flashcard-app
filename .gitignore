@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# 个人数据/令牌绝不入库（令牌只存浏览器 IndexedDB，这里仅作兜底）
+progress.local.json
+.env
+.env.*
+scripts/e2e-result.txt
+
+# TypeScript 增量构建缓存
+*.tsbuildinfo

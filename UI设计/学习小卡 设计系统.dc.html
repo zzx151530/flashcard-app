@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background: oklch(0.93 0.004 255);
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</helmet>
+
+<div style="min-height:100vh;background:oklch(0.93 0.004 255);padding:56px 40px 96px;display:flex;justify-content:center;">
+<div style="width:100%;max-width:1120px;display:flex;flex-direction:column;gap:48px;">
+
+  <!-- ============ MASTHEAD ============ -->
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="width:40px;height:40px;border-radius:12px;background:oklch(0.56 0.145 254);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px oklch(0.56 0.145 254 / 0.35);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.56 0.145 254);">Design System</span>
+        <span style="font-size:21px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">学习小卡 · 设计语言</span>
+      </div>
+    </div>
+    <p style="font-size:14px;line-height:1.6;color:oklch(0.50 0.012 260);max-width:560px;">高效、克制、精确的生产力工具气质。移动优先（390px 基准），浅色为主并提供深色模式。以下为可复用的设计 token 与核心组件预览。</p>
+  </div>
+
+  <!-- ============ COLORS ============ -->
+  <section style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.64 0.010 260);">01 — Color</span>
+      <h2 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">色彩</h2>
+    </div>
+
+    <!-- primary -->
+    <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span style="font-size:15px;font-weight:600;color:oklch(0.255 0.012 260);">主色 Primary — 沉稳蓝</span>
+        <span style="font-size:12px;color:oklch(0.64 0.010 260);">用于主操作、激活态、强调</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:8px;"><div style="height:60px;border-radius:12px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.915 0.005 255);"></div><span style="font-size:12px;font-weight:600;color:oklch(0.255 0.012 260);">tint</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.95 0.03 254</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;"><div style="height:60px;border-radius:12px;background:oklch(0.78 0.10 254);"></div><span style="font-size:12px;font-weight:600;color:oklch(0.255 0.012 260);">soft</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.78 0.10 254</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;"><div style="height:60px;border-radius:12px;background:oklch(0.56 0.145 254);box-shadow:0 4px 12px oklch(0.56 0.145 254 / 0.3);"></div><span style="font-size:12px;font-weight:600;color:oklch(0.56 0.145 254);">primary ★</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.56 0.145 254</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;"><div style="height:60px;border-radius:12px;background:oklch(0.50 0.15 254);"></div><span style="font-size:12px;font-weight:600;color:oklch(0.255 0.012 260);">pressed</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.50 0.15 254</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;"><div style="height:60px;border-radius:12px;background:oklch(0.68 0.14 254);"></div><span style="font-size:12px;font-weight:600;color:oklch(0.255 0.012 260);">on-dark</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.68 0.14 254</span></div>
+      </div>
+    </div>
+
+    <!-- semantic four-direction -->
+    <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span style="font-size:15px;font-weight:600;color:oklch(0.255 0.012 260);">四向评分语义色 Scoring</span>
+        <span style="font-size:12px;color:oklch(0.64 0.010 260);">滑动方向固定映射，全局一致</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:1px solid oklch(0.915 0.005 255);">
+          <div style="height: 84px; display: flex; align-items: center; justify-content: center; background-color: #e05a5a"><span style="font-size:34px;color:#fff;line-height:1;">←</span></div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:14px;font-weight:600;color:oklch(0.255 0.012 260);">重来 · Again</span><span style="font-size:12px;color:oklch(0.50 0.012 260);">左滑</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.605 0.205 27</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:1px solid oklch(0.915 0.005 255);">
+          <div style="height: 84px; display: flex; align-items: center; justify-content: center; background-color: #d59565"><span style="font-size:34px;color:#fff;line-height:1;">↓</span></div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:14px;font-weight:600;color:oklch(0.255 0.012 260);">有点难 · Hard</span><span style="font-size:12px;color:oklch(0.50 0.012 260);">下滑</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.70 0.155 60</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:1px solid oklch(0.915 0.005 255);">
+          <div style="height: 84px; display: flex; align-items: center; justify-content: center; background-color: #6bc570"><span style="font-size:34px;color:#fff;line-height:1;">→</span></div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:14px;font-weight:600;color:oklch(0.255 0.012 260);">记住 · Good</span><span style="font-size:12px;color:oklch(0.50 0.012 260);">右滑</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.66 0.15 152</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0;border-radius:14px;overflow:hidden;border:1px solid oklch(0.915 0.005 255);">
+          <div style="height: 84px; display: flex; align-items: center; justify-content: center; background-color: #6ecbd1"><span style="font-size:34px;color:#fff;line-height:1;">↑</span></div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:14px;font-weight:600;color:oklch(0.255 0.012 260);">太简单 · Easy</span><span style="font-size:12px;color:oklch(0.50 0.012 260);">上滑</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.66 0.135 232</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- neutrals light + dark -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+        <span style="font-size:15px;font-weight:600;color:oklch(0.255 0.012 260);">中性色 · 浅色 Light</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.985 0.002 255);border:1px solid oklch(0.915 0.005 255);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">bg</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.985 0.002 255</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid oklch(0.915 0.005 255);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">surface</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">1 0 0</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.965 0.004 255);border:1px solid oklch(0.915 0.005 255);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">surface-2</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.965 0.004 255</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.915 0.005 255);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">border</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.915 0.005 255</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.255 0.012 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">text-1</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.255 0.012 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.50 0.012 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">text-2</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.50 0.012 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.64 0.010 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">text-3</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.64 0.010 260);">0.64 0.010 260</span></div></div>
+        </div>
+      </div>
+      <div style="background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;">
+        <span style="font-size:15px;font-weight:600;color:oklch(0.965 0.003 260);">中性色 · 深色 Dark</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.175 0.006 260);border:1px solid oklch(0.32 0.009 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">bg</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.175 0.006 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">surface</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.215 0.007 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.255 0.008 260);border:1px solid oklch(0.32 0.009 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">surface-2</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.255 0.008 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.32 0.009 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">border</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.32 0.009 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.965 0.003 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">text-1</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.965 0.003 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.73 0.007 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">text-2</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.73 0.007 260</span></div></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:44px;height:44px;border-radius:12px;background:oklch(0.56 0.007 260);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.965 0.003 260);">text-3</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:oklch(0.56 0.007 260);">0.56 0.007 260</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- syntax highlight -->
+    <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span style="font-size:15px;font-weight:600;color:oklch(0.255 0.012 260);">代码语法高亮 Syntax</span>
+        <span style="font-size:12px;color:oklch(0.64 0.010 260);">JetBrains Mono · Python / PyTorch</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:oklch(0.985 0.002 255);border:1px solid oklch(0.915 0.005 255);border-radius:14px;padding:18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;">
+          <div><span style="color:oklch(0.55 0.18 300);">import</span> <span style="color:oklch(0.255 0.012 260);">torch.nn</span> <span style="color:oklch(0.55 0.18 300);">as</span> <span style="color:oklch(0.255 0.012 260);">nn</span></div>
+          <div><span style="color:oklch(0.65 0.01 260);"># 全连接层</span></div>
+          <div><span style="color:oklch(0.255 0.012 260);">model</span> <span style="color:oklch(0.50 0.012 260);">=</span> <span style="color:oklch(0.55 0.15 254);">nn.Linear</span><span style="color:oklch(0.50 0.012 260);">(</span><span style="color:oklch(0.60 0.15 55);">784</span><span style="color:oklch(0.50 0.012 260);">, </span><span style="color:oklch(0.60 0.15 55);">10</span><span style="color:oklch(0.50 0.012 260);">)</span></div>
+        </div>
+        <div style="background:oklch(0.175 0.006 260);border:1px solid oklch(0.32 0.009 260);border-radius:14px;padding:18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;">
+          <div><span style="color:oklch(0.72 0.16 300);">import</span> <span style="color:oklch(0.965 0.003 260);">torch.nn</span> <span style="color:oklch(0.72 0.16 300);">as</span> <span style="color:oklch(0.965 0.003 260);">nn</span></div>
+          <div><span style="color:oklch(0.55 0.01 260);"># 全连接层</span></div>
+          <div><span style="color:oklch(0.965 0.003 260);">model</span> <span style="color:oklch(0.73 0.007 260);">=</span> <span style="color:oklch(0.72 0.13 254);">nn.Linear</span><span style="color:oklch(0.73 0.007 260);">(</span><span style="color:oklch(0.76 0.13 60);">784</span><span style="color:oklch(0.73 0.007 260);">, </span><span style="color:oklch(0.76 0.13 60);">10</span><span style="color:oklch(0.73 0.007 260);">)</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <div style="display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:4px;background:oklch(0.55 0.18 300);"></span><span style="font-size:12px;color:oklch(0.50 0.012 260);">keyword</span></div>
+        <div style="display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:4px;background:oklch(0.55 0.15 254);"></span><span style="font-size:12px;color:oklch(0.50 0.012 260);">function</span></div>
+        <div style="display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:4px;background:oklch(0.55 0.14 150);"></span><span style="font-size:12px;color:oklch(0.50 0.012 260);">string</span></div>
+        <div style="display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:4px;background:oklch(0.60 0.15 55);"></span><span style="font-size:12px;color:oklch(0.50 0.012 260);">number</span></div>
+        <div style="display:flex;align-items:center;gap:7px;"><span style="width:12px;height:12px;border-radius:4px;background:oklch(0.65 0.01 260);"></span><span style="font-size:12px;color:oklch(0.50 0.012 260);">comment</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.64 0.010 260);">02 — Type</span>
+      <h2 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">字体</h2>
+    </div>
+    <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+      <div style="display:flex;gap:16px;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid oklch(0.915 0.005 255);">
+        <span style="font-size:12px;color:oklch(0.50 0.012 260);">界面 / 英文：<b style="color:oklch(0.255 0.012 260);">PingFang SC · SF Pro · system-ui</b></span>
+        <span style="font-size:12px;color:oklch(0.50 0.012 260);">代码：<b style="font-family:'JetBrains Mono',monospace;color:oklch(0.255 0.012 260);">JetBrains Mono</b></span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:28px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.02em;">今日复习 Present Perfect</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Display · 28 / 700</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:22px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">现在完成时的用法</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Title · 22 / 700</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:17px;font-weight:600;color:oklch(0.255 0.012 260);">She has lived here for ten years.</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Headline · 17 / 600</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:15px;font-weight:400;color:oklch(0.255 0.012 260);">表示从过去持续到现在的动作或状态。</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Body · 15 / 400</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:14px;font-weight:500;color:oklch(0.50 0.012 260);">for + 时间段 / since + 时间点</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Callout · 14 / 500</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:13px;font-weight:500;color:oklch(0.50 0.012 260);">语法 · 时态 · 高频</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Subhead · 13 / 500</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid oklch(0.965 0.004 255);"><span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:oklch(0.64 0.010 260);">DECK · 词组</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Caption · 12 / 600</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:oklch(0.255 0.012 260);">loss.backward()</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:oklch(0.64 0.010 260);white-space:nowrap;">Code · 14 / 500 mono</span></div>
+    </div>
+  </section>
+
+  <!-- ============ RADIUS + SPACING ============ -->
+  <section style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.64 0.010 260);">03 — Radius</span>
+        <h2 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">圆角</h2>
+      </div>
+      <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:44px;border-radius:6px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.78 0.10 254);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">sm — 6px</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">角标、小标签</span></div></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:44px;border-radius:8px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.78 0.10 254);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">base — 8px</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">输入框内元素</span></div></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:44px;border-radius:12px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.78 0.10 254);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">md — 12px</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">按钮、输入框</span></div></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:44px;border-radius:16px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.78 0.10 254);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">lg — 16px</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">列表卡片</span></div></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:44px;border-radius:20px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.78 0.10 254);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">xl — 20px</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">学习大卡、面板</span></div></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:56px;height:44px;border-radius:999px;background:oklch(0.95 0.03 254);border:1px solid oklch(0.78 0.10 254);"></div><div style="display:flex;flex-direction:column;"><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);">full — 999px</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">药丸标签、头像</span></div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.64 0.010 260);">04 — Spacing</span>
+        <h2 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">间距 · 基准 4px</h2>
+      </div>
+      <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px oklch(0.2 0.01 260 / 0.04);">
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:4px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">4 · xs</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">图标与文字</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:8px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">8 · sm</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">紧凑组内间距</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:12px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">12 · md</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">卡片内元素</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:16px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">16 · lg</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">卡片内边距</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:20px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">20 · xl</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">区块间距</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:24px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">24 · 2xl</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">屏幕边距</span></div>
+        <div style="display:flex;align-items:center;gap:14px;"><div style="width:32px;height:24px;background:oklch(0.56 0.145 254);border-radius:2px;"></div><span style="font-size:13px;font-weight:600;color:oklch(0.255 0.012 260);width:64px;">32 · 3xl</span><span style="font-size:12px;color:oklch(0.64 0.010 260);">大区块分隔</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPONENTS ============ -->
+  <section style="display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.64 0.010 260);">05 — Components</span>
+      <h2 style="font-size:20px;font-weight:700;color:oklch(0.255 0.012 260);letter-spacing:-0.01em;">组件预览 · 390px</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+
+      <!-- ====== LIGHT FRAME ====== -->
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+        <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">浅色 LIGHT</span>
+        <div style="width:390px;max-width:100%;background:oklch(0.985 0.002 255);border:1px solid oklch(0.915 0.005 255);border-radius:42px;padding:20px 18px 0;display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 40px oklch(0.2 0.01 260 / 0.10);overflow:hidden;">
+
+          <!-- buttons -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.64 0.010 260);">按钮</span>
+            <button style="width:100%;height:50px;border:none;border-radius:12px;background:oklch(0.56 0.145 254);color:#fff;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:0 4px 12px oklch(0.56 0.145 254 / 0.28);transition:background .15s,transform .1s;" style-hover="background:oklch(0.52 0.15 254);" style-active="background:oklch(0.50 0.15 254);transform:translateY(1px);">开始今日学习</button>
+            <div style="display:flex;gap:10px;">
+              <button style="flex:1;height:46px;border:1px solid oklch(0.915 0.005 255);border-radius:12px;background:#fff;color:oklch(0.255 0.012 260);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;" style-hover="background:oklch(0.965 0.004 255);">跳过</button>
+              <button style="flex:1;height:46px;border:none;border-radius:12px;background:oklch(0.95 0.03 254);color:oklch(0.50 0.15 254);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;" style-hover="background:oklch(0.92 0.04 254);">查看释义</button>
+            </div>
+          </div>
+
+          <!-- study card -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.64 0.010 260);">学习卡片</span>
+            <div style="background:#fff;border:1px solid oklch(0.915 0.005 255);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 10px oklch(0.2 0.01 260 / 0.05);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;background:oklch(0.95 0.03 254);color:oklch(0.50 0.15 254);">语法 · 时态</span>
+                <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;background:oklch(0.965 0.004 255);color:oklch(0.50 0.012 260);">高频</span>
+              </div>
+              <div style="font-size:21px;font-weight:600;color:oklch(0.255 0.012 260);line-height:1.4;">She has lived here <span style="color:oklch(0.56 0.145 254);">for</span> ten years.</div>
+              <div style="font-size: 14px; color: oklch(0.50 0.012 260); line-height: 1.5; font-family: Manrope">现在完成时（present perfect）· 表持续<br>结构：have / has + 过去分词 (past participle)</div>
+            </div>
+          </div>
+
+          <!-- code card -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.64 0.010 260);">代码卡片</span>
+            <div style="background:oklch(0.255 0.008 260);border-radius:16px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;">
+              <div><span style="color:oklch(0.965 0.003 260);">loss</span> <span style="color:oklch(0.73 0.007 260);">=</span> <span style="color:oklch(0.72 0.13 254);">criterion</span><span style="color:oklch(0.73 0.007 260);">(output, target)</span></div>
+              <div><span style="color:oklch(0.965 0.003 260);">loss</span><span style="color:oklch(0.73 0.007 260);">.</span><span style="color:oklch(0.72 0.13 254);">backward</span><span style="color:oklch(0.73 0.007 260);">()</span></div>
+            </div>
+          </div>
+
+          <!-- input -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.64 0.010 260);">输入框</span>
+            <input type="text" placeholder="输入你的答案…" style="width:100%;height:48px;border:1px solid oklch(0.915 0.005 255);border-radius:12px;background:#fff;padding:0 16px;font-size:15px;font-family:inherit;color:oklch(0.255 0.012 260);outline:none;transition:border .15s,box-shadow .15s;" style-focus="border-color:oklch(0.56 0.145 254);box-shadow:0 0 0 3px oklch(0.56 0.145 254 / 0.15);">
+            <div style="width:100%;height:48px;border:1.5px solid oklch(0.56 0.145 254);border-radius:12px;background:#fff;padding:0 16px;display:flex;align-items:center;box-shadow:0 0 0 3px oklch(0.56 0.145 254 / 0.15);"><span style="font-size:15px;color:oklch(0.255 0.012 260);">have lived</span><span style="width:1.5px;height:20px;background:oklch(0.56 0.145 254);margin-left:1px;"></span></div>
+          </div>
+
+          <!-- badges -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.64 0.010 260);">数字角标</span>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:oklch(0.605 0.205 27);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">12</span>
+              <span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:oklch(0.56 0.145 254);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">5</span>
+              <span style="min-width:20px;height:20px;padding:0 7px;border-radius:999px;background:oklch(0.965 0.004 255);color:oklch(0.50 0.012 260);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:1px solid oklch(0.915 0.005 255);">99+</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:oklch(0.66 0.15 152 / 0.12);"><span style="width:7px;height:7px;border-radius:999px;background:oklch(0.66 0.15 152);"></span><span style="font-size:13px;font-weight:600;color:oklch(0.46 0.13 152);">连续 12 天</span></span>
+            </div>
+          </div>
+
+          <!-- tab bar -->
+          <div style="margin:6px -18px 0;border-top:1px solid oklch(0.915 0.005 255);background:#fff;padding:8px 14px calc(8px + 18px);display:flex;justify-content:space-between;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.145 254)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span style="font-size:11px;font-weight:600;color:oklch(0.56 0.145 254);">学习</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.64 0.010 260);">刷题</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;"><div style="position:relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22V15"></path></svg><span style="position:absolute;top:-6px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:oklch(0.605 0.205 27);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;">8</span></div><span style="font-size:11px;font-weight:500;color:oklch(0.64 0.010 260);">错题</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.64 0.010 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-4"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.64 0.010 260);">统计</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== DARK FRAME ====== -->
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+        <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;color:oklch(0.50 0.012 260);">深色 DARK</span>
+        <div style="width:390px;max-width:100%;background:oklch(0.175 0.006 260);border:1px solid oklch(0.32 0.009 260);border-radius:42px;padding:20px 18px 0;display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 40px oklch(0.1 0.01 260 / 0.5);overflow:hidden;">
+
+          <!-- buttons -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.56 0.007 260);">按钮</span>
+            <button style="width:100%;height:50px;border:none;border-radius:12px;background:oklch(0.56 0.145 254);color:#fff;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px oklch(0.56 0.145 254 / 0.4);transition:background .15s,transform .1s;" style-hover="background:oklch(0.60 0.15 254);" style-active="background:oklch(0.52 0.15 254);transform:translateY(1px);">开始今日学习</button>
+            <div style="display:flex;gap:10px;">
+              <button style="flex:1;height:46px;border:1px solid oklch(0.32 0.009 260);border-radius:12px;background:oklch(0.255 0.008 260);color:oklch(0.965 0.003 260);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;" style-hover="background:oklch(0.29 0.009 260);">跳过</button>
+              <button style="flex:1;height:46px;border:none;border-radius:12px;background:oklch(0.56 0.145 254 / 0.20);color:oklch(0.68 0.14 254);font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:background .15s;" style-hover="background:oklch(0.56 0.145 254 / 0.28);">查看释义</button>
+            </div>
+          </div>
+
+          <!-- study card -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.56 0.007 260);">学习卡片</span>
+            <div style="background:oklch(0.215 0.007 260);border:1px solid oklch(0.32 0.009 260);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;background:oklch(0.56 0.145 254 / 0.20);color:oklch(0.68 0.14 254);">语法 · 时态</span>
+                <span style="font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;background:oklch(0.255 0.008 260);color:oklch(0.73 0.007 260);">高频</span>
+              </div>
+              <div style="font-size:21px;font-weight:600;color:oklch(0.965 0.003 260);line-height:1.4;">She has lived here <span style="color:oklch(0.68 0.14 254);">for</span> ten years.</div>
+              <div style="font-size: 14px; color: oklch(0.73 0.007 260); line-height: 1.5; font-family: Manrope">现在完成时（present perfect）· 表持续<br>结构：have / has + 过去分词 (past participle)</div>
+            </div>
+          </div>
+
+          <!-- code card -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.56 0.007 260);">代码卡片</span>
+            <div style="background:oklch(0.13 0.006 260);border:1px solid oklch(0.32 0.009 260);border-radius:16px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;">
+              <div><span style="color:oklch(0.965 0.003 260);">loss</span> <span style="color:oklch(0.73 0.007 260);">=</span> <span style="color:oklch(0.72 0.13 254);">criterion</span><span style="color:oklch(0.73 0.007 260);">(output, target)</span></div>
+              <div><span style="color:oklch(0.965 0.003 260);">loss</span><span style="color:oklch(0.73 0.007 260);">.</span><span style="color:oklch(0.72 0.13 254);">backward</span><span style="color:oklch(0.73 0.007 260);">()</span></div>
+            </div>
+          </div>
+
+          <!-- input -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.56 0.007 260);">输入框</span>
+            <input type="text" placeholder="输入你的答案…" style="width:100%;height:48px;border:1px solid oklch(0.32 0.009 260);border-radius:12px;background:oklch(0.215 0.007 260);padding:0 16px;font-size:15px;font-family:inherit;color:oklch(0.965 0.003 260);outline:none;transition:border .15s,box-shadow .15s;" style-focus="border-color:oklch(0.68 0.14 254);box-shadow:0 0 0 3px oklch(0.68 0.14 254 / 0.2);">
+            <div style="width:100%;height:48px;border:1.5px solid oklch(0.68 0.14 254);border-radius:12px;background:oklch(0.215 0.007 260);padding:0 16px;display:flex;align-items:center;box-shadow:0 0 0 3px oklch(0.68 0.14 254 / 0.2);"><span style="font-size:15px;color:oklch(0.965 0.003 260);">have lived</span><span style="width:1.5px;height:20px;background:oklch(0.68 0.14 254);margin-left:1px;"></span></div>
+          </div>
+
+          <!-- badges -->
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.56 0.007 260);">数字角标</span>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:oklch(0.66 0.19 27);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">12</span>
+              <span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:oklch(0.68 0.14 254);color:oklch(0.17 0.02 260);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">5</span>
+              <span style="min-width:20px;height:20px;padding:0 7px;border-radius:999px;background:oklch(0.255 0.008 260);color:oklch(0.73 0.007 260);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:1px solid oklch(0.32 0.009 260);">99+</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:oklch(0.70 0.15 152 / 0.16);"><span style="width:7px;height:7px;border-radius:999px;background:oklch(0.70 0.15 152);"></span><span style="font-size:13px;font-weight:600;color:oklch(0.78 0.13 152);">连续 12 天</span></span>
+            </div>
+          </div>
+
+          <!-- tab bar -->
+          <div style="margin:6px -18px 0;border-top:1px solid oklch(0.32 0.009 260);background:oklch(0.20 0.007 260);padding:8px 14px calc(8px + 18px);display:flex;justify-content:space-between;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.68 0.14 254)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span style="font-size:11px;font-weight:600;color:oklch(0.68 0.14 254);">学习</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.56 0.007 260);">刷题</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="position:relative;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22V15"></path></svg><span style="position:absolute;top:-6px;right:-9px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:oklch(0.66 0.19 27);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid oklch(0.20 0.007 260);">8</span></div><span style="font-size:11px;font-weight:500;color:oklch(0.56 0.007 260);">错题</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.56 0.007 260)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-4"></path></svg><span style="font-size:11px;font-weight:500;color:oklch(0.56 0.007 260);">统计</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</div>
+</x-dc>
+</body>
+</html>
