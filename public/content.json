@@ -1,107 +1,159 @@
 {
-  "version": "2026.06.16-mock",
+  "version": "2026.06.16-v2",
   "decks": [
     {
       "id": "english-grammar",
       "name": "英语语法",
       "modules": [
         {
-          "id": "mod-eg-tense",
-          "name": "时态",
+          "id": "mod-eg-clause",
+          "name": "从句",
           "knowledgePoints": [
             {
-              "id": "kp-eg-tense",
-              "name": "现在完成时",
+              "id": "kp-eg-clause",
+              "name": "从句要点",
               "cards": [
                 {
                   "id": "c-eg-1",
-                  "front": "I ___ here since 2020.",
-                  "back": "have lived",
-                  "note": "现在完成时（present perfect），表示从过去持续到现在，常配 since / for。",
-                  "answerKey": "have lived",
-                  "example": "I have lived here since 2020."
+                  "front": "定语从句：which 与 that 的取舍",
+                  "back": "非限定性定语从句（带逗号）只能用 which，不能用 that",
+                  "note": "限定性从句指物可用 that 或 which；非限定性从句补充信息、前面加逗号，只能用 which。",
+                  "example": "The Thames, which flows through London, is famous."
                 },
                 {
                   "id": "c-eg-2",
-                  "front": "She ___ to Paris twice.",
-                  "back": "has been",
-                  "note": "have/has been to 表示去过某地（经历）；have/has gone to 表示去了还没回来。",
-                  "answerKey": "has been",
-                  "example": "She has been to Paris twice."
+                  "front": "定语从句：介词前置（介词 + which / whom）",
+                  "back": "正式语体常把介词提到关系代词前，关系代词不可省略",
+                  "note": "口语里介词常留在从句末尾；学术写作常前置，如 in which、for whom、on which。",
+                  "example": "This is the method on which the theory is based."
                 },
                 {
                   "id": "c-eg-3",
-                  "front": "They ___ dinner when I arrived.",
-                  "back": "were having",
-                  "note": "过去进行时，表示过去某一刻正在进行的动作。"
+                  "front": "名词性从句：whether 与 if 的区别",
+                  "back": "介词后、主语从句、紧跟 or not 时只能用 whether",
+                  "note": "if 多用于宾语从句且偏口语；whether 更正式、用法更广。",
+                  "example": "Whether or not it rains, the event will go ahead."
                 }
               ],
               "questions": [
                 {
                   "id": "q-eg-1",
-                  "kpId": "kp-eg-tense",
+                  "kpId": "kp-eg-clause",
                   "type": "mcq",
-                  "stem": "Which is correct?",
+                  "stem": "Which sentence is correct?",
                   "options": [
-                    "I have went",
-                    "I have gone",
-                    "I has gone",
-                    "I gone"
+                    "The car, that is red, is mine.",
+                    "The car, which is red, is mine.",
+                    "The car who is red is mine.",
+                    "The car which red is mine."
                   ],
                   "answer": 1,
-                  "explanation": "现在完成时为 have/has + 过去分词。go 的过去分词是 gone；went 是过去式，不能跟在 have 后；主语 I 用 have 而非 has。"
+                  "explanation": "非限定性定语从句（带逗号补充信息）指物只能用 which，不能用 that 或 who。"
                 },
                 {
-                  "id": "q-eg-3",
-                  "kpId": "kp-eg-tense",
-                  "type": "mcq",
-                  "stem": "They ___ TV when I came in.",
-                  "options": [
-                    "watch",
-                    "watched",
-                    "were watching",
-                    "are watching"
-                  ],
-                  "answer": 2,
-                  "explanation": "过去进行时 were watching 表示过去某一刻正在进行的动作。"
+                  "id": "q-eg-2",
+                  "kpId": "kp-eg-clause",
+                  "type": "short",
+                  "stem": "用一句话说明 whether 与 if 在用法上的一个关键差异。",
+                  "answer": "介词后、主语从句以及紧跟 or not 时只能用 whether。",
+                  "explanation": "if 一般只用于较口语的宾语从句；whether 更正式且适用范围更广。"
                 }
               ]
             }
           ]
         },
         {
-          "id": "mod-eg-prep",
-          "name": "介词",
+          "id": "mod-eg-syntax",
+          "name": "句法结构",
           "knowledgePoints": [
             {
-              "id": "kp-eg-prep",
-              "name": "固定搭配介词",
+              "id": "kp-eg-syntax",
+              "name": "高级句法",
               "cards": [
                 {
                   "id": "c-eg-4",
-                  "front": "She is good ___ math.",
-                  "back": "at",
-                  "note": "be good at sth 表示擅长某事，固定搭配，介词用 at；类似 be bad at、be skilled at。",
-                  "answerKey": "at",
-                  "example": "She is good at math."
+                  "front": "虚拟语气：与现在 / 过去事实相反",
+                  "back": "与现在相反：if + 过去式, would + 动原；与过去相反：if + had done, would have done",
+                  "note": "be 动词在虚拟条件句中一律用 were（If I were you）。",
+                  "example": "If I had studied harder, I would have passed."
                 },
                 {
                   "id": "c-eg-5",
-                  "front": "He arrived ___ the airport at noon.",
-                  "back": "at",
-                  "note": "到达较小地点用 arrive at；到达大地点/国家用 arrive in。"
+                  "front": "部分倒装：否定 / 限制副词置于句首",
+                  "back": "Never / Not only / Hardly / Seldom 开头时，助动词提到主语前",
+                  "note": "句首为否定意义副词时部分倒装；Not only ... but also ... 前半倒装、后半不倒装。",
+                  "example": "Never have I seen such a beautiful view."
+                },
+                {
+                  "id": "c-eg-6",
+                  "front": "强调句型：It is / was ... that ...",
+                  "back": "It is + 被强调成分 + that（指人可用 who）+ 其余",
+                  "note": "可强调主语、宾语、状语（不强调谓语）。判断法：去掉 It is...that 句子仍成立。",
+                  "example": "It was in 2020 that she moved to London."
+                },
+                {
+                  "id": "c-eg-7",
+                  "front": "分词作状语：逻辑主语要一致（悬垂分词）",
+                  "back": "现在分词的逻辑主语须与主句主语一致，否则为悬垂分词（错误）",
+                  "note": "Walking down the street, I saw... ✓（I 在走）。逻辑主语不一致即悬垂。",
+                  "example": "Having finished the report, she went home."
+                },
+                {
+                  "id": "c-eg-8",
+                  "front": "主谓一致：as well as / neither...nor",
+                  "back": "as well as / along with 连接时谓语跟前者；neither...nor 就近一致",
+                  "note": "The teacher, as well as the students, is here.（跟 teacher）。",
+                  "example": "Neither the manager nor the workers were satisfied."
+                },
+                {
+                  "id": "c-eg-9",
+                  "front": "比较结构：越……越……",
+                  "back": "The + 比较级 ..., the + 比较级 ...",
+                  "note": "表示两个变化同步、前因后果。",
+                  "example": "The more we learn, the more we realize how little we know."
+                },
+                {
+                  "id": "c-eg-10",
+                  "front": "让步从句：as / though 引导的倒装",
+                  "back": "形容词 / 名词 / 动词 + as / though + 主语 + 谓语，表“尽管”",
+                  "note": "把表语或状语提前 + as：Hard as he tried, he failed.（尽管努力）。",
+                  "example": "Child as he is, he knows a lot."
                 }
               ],
               "questions": [
                 {
-                  "id": "q-eg-2",
-                  "kpId": "kp-eg-prep",
+                  "id": "q-eg-3",
+                  "kpId": "kp-eg-syntax",
                   "type": "cloze",
-                  "stem": "She is good ___ math.（介词）",
+                  "stem": "If I ___ you, I would accept the offer.（虚拟语气）",
                   "answer": [
-                    "at"
+                    "were"
                   ],
-                  "explanation": "be good at sth 表示「擅长某事」，是固定搭配，介词用 at；类似 be bad at、be skilled at。"
+                  "explanation": "与现在事实相反的虚拟条件句，be 动词一律用 were。"
+                },
+                {
+                  "id": "q-eg-4",
+                  "kpId": "kp-eg-syntax",
+                  "type": "cloze",
+                  "stem": "Not only ___ he late, but he also forgot the documents.（首句倒装，填 be 动词过去式）",
+                  "answer": [
+                    "was"
+                  ],
+                  "explanation": "Not only 置于句首引起部分倒装，主语 he 对应 be 动词过去式 was，提到主语前。"
+                },
+                {
+                  "id": "q-eg-5",
+                  "kpId": "kp-eg-syntax",
+                  "type": "mcq",
+                  "stem": "下列哪句是强调句型？",
+                  "options": [
+                    "It is a book that I like.",
+                    "I like a book it is.",
+                    "That I like a book is it.",
+                    "Is it that I like a book."
+                  ],
+                  "answer": 0,
+                  "explanation": "强调句结构为 It is + 被强调成分 + that ...；去掉 It is...that 后句子仍成立。"
                 }
               ]
             }
@@ -114,55 +166,154 @@
       "name": "英语短语",
       "modules": [
         {
-          "id": "mod-ep-verb",
-          "name": "动词短语",
+          "id": "mod-ep-academic",
+          "name": "学术搭配",
           "knowledgePoints": [
             {
-              "id": "kp-ep-verb",
-              "name": "高频动词短语",
+              "id": "kp-ep-academic",
+              "name": "高频学术搭配",
               "cards": [
                 {
                   "id": "c-ep-1",
-                  "front": "I ___ an old friend yesterday.",
-                  "back": "ran into",
-                  "note": "短语动词 run into：偶然遇见某人 = meet by chance。",
-                  "answerKey": "ran into",
-                  "example": "I ran into an old friend yesterday."
+                  "front": "in terms of（就……而言）",
+                  "back": "= regarding / with respect to，用于限定讨论的方面",
+                  "note": "学术写作高频，用来把话题聚焦到某个维度。",
+                  "example": "In terms of cost, this plan is far better."
                 },
                 {
                   "id": "c-ep-2",
-                  "front": "Please ___ the meeting to next week.",
-                  "back": "put off",
-                  "note": "put off 推迟 = postpone。",
-                  "answerKey": "put off",
-                  "example": "Please put off the meeting to next week."
+                  "front": "play a crucial role in（起关键作用）",
+                  "back": "play a crucial / vital / key role in (doing) sth",
+                  "note": "role 前可换 crucial / vital / significant；in 后接名词或动名词。",
+                  "example": "Education plays a crucial role in reducing poverty."
                 },
                 {
                   "id": "c-ep-3",
-                  "front": "He finally ___ smoking last year.",
-                  "back": "gave up",
-                  "note": "give up 放弃 / 戒掉。"
+                  "front": "be attributed to（归因于）",
+                  "back": "attribute A to B；被动 A be attributed to B",
+                  "note": "表示因果归属，学术体常用。",
+                  "example": "The company's success can be attributed to teamwork."
+                },
+                {
+                  "id": "c-ep-4",
+                  "front": "a wide range of（多种多样的）",
+                  "back": "+ 可数名词复数，表示种类繁多",
+                  "note": "= a variety of，比 many 更书面。",
+                  "example": "The museum offers a wide range of activities."
+                },
+                {
+                  "id": "c-ep-5",
+                  "front": "account for（占 / 解释）",
+                  "back": "① 占（比例）② 解释（原因）",
+                  "note": "Women account for 60% of...（占）；How do you account for it?（解释）。",
+                  "example": "Renewables account for 30% of the supply."
                 }
               ],
               "questions": [
                 {
                   "id": "q-ep-1",
-                  "kpId": "kp-ep-verb",
-                  "type": "short",
-                  "stem": "用一句话解释短语 run into 的意思。",
-                  "answer": "偶然遇见某人（= meet by chance）。",
-                  "explanation": "run into sb：在没有计划的情况下碰巧遇见某人。"
+                  "kpId": "kp-ep-academic",
+                  "type": "cloze",
+                  "stem": "Renewable energy ___ for nearly a third of the country's electricity.（“占”，主语第三人称单数）",
+                  "answer": [
+                    "accounts"
+                  ],
+                  "explanation": "account for 表“占（比例）”；主语第三人称单数用 accounts。"
                 },
                 {
                   "id": "q-ep-2",
-                  "kpId": "kp-ep-verb",
-                  "type": "cloze",
-                  "stem": "Please ___ the meeting to next week.（推迟）",
-                  "answer": [
-                    "put off",
-                    "postpone"
+                  "kpId": "kp-ep-academic",
+                  "type": "mcq",
+                  "stem": "“一系列多样的活动”最地道的表达是？",
+                  "options": [
+                    "a lot of activity",
+                    "a wide range of activities",
+                    "many activity",
+                    "much activities"
                   ],
-                  "explanation": "put off = postpone，表示推迟。"
+                  "answer": 1,
+                  "explanation": "a wide range of + 可数名词复数，表示种类多样。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mod-ep-phrasal",
+          "name": "短语动词",
+          "knowledgePoints": [
+            {
+              "id": "kp-ep-phrasal",
+              "name": "高频短语动词",
+              "cards": [
+                {
+                  "id": "c-ep-6",
+                  "front": "carry out（执行、进行）",
+                  "back": "= conduct / perform，常配 research / experiment / survey",
+                  "note": "carry out an experiment 做实验；carry out a plan 执行计划。",
+                  "example": "They carried out a survey on sleep habits."
+                },
+                {
+                  "id": "c-ep-7",
+                  "front": "bring about（引起、导致）",
+                  "back": "= cause，强调带来某种变化或结果",
+                  "note": "宾语常为 change / improvement / reform。",
+                  "example": "Technology has brought about huge changes."
+                },
+                {
+                  "id": "c-ep-8",
+                  "front": "rule out（排除、否决）",
+                  "back": "= exclude，排除某种可能性或选项",
+                  "note": "rule out the possibility of ...；反义 allow for。",
+                  "example": "We cannot rule out the possibility of failure."
+                },
+                {
+                  "id": "c-ep-9",
+                  "front": "put up with（忍受、容忍）",
+                  "back": "= tolerate / endure（不情愿地忍受）",
+                  "note": "三词短语动词，宾语不可省略、不可拆开。",
+                  "example": "I can't put up with the noise any longer."
+                },
+                {
+                  "id": "c-ep-10",
+                  "front": "come up with（想出、提出）",
+                  "back": "= produce / propose（主意、方案、答案）",
+                  "note": "come up with an idea / a solution / an answer。",
+                  "example": "She came up with a brilliant idea."
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-ep-3",
+                  "kpId": "kp-ep-phrasal",
+                  "type": "cloze",
+                  "stem": "Scientists ___ out a series of experiments last year.（“进行”，用过去式）",
+                  "answer": [
+                    "carried"
+                  ],
+                  "explanation": "carry out 表“进行 / 执行”；过去时为 carried out。"
+                },
+                {
+                  "id": "q-ep-4",
+                  "kpId": "kp-ep-phrasal",
+                  "type": "mcq",
+                  "stem": "Which phrase means 'tolerate'?",
+                  "options": [
+                    "come up with",
+                    "put up with",
+                    "carry out",
+                    "rule out"
+                  ],
+                  "answer": 1,
+                  "explanation": "put up with = tolerate / endure 忍受。"
+                },
+                {
+                  "id": "q-ep-5",
+                  "kpId": "kp-ep-phrasal",
+                  "type": "short",
+                  "stem": "用一句话解释 be attributed to 的意思，并造一个句子。",
+                  "answer": "把某结果归因于某原因；如 The growth can be attributed to investment.",
+                  "explanation": "attribute A to B；被动形式 A be attributed to B，表示因果归属。"
                 }
               ]
             }
@@ -176,92 +327,152 @@
       "modules": [
         {
           "id": "mod-py-basic",
-          "name": "基础",
+          "name": "基础语法",
           "knowledgePoints": [
             {
               "id": "kp-py-basic",
-              "name": "数据结构与内置函数",
+              "name": "基础语法",
               "cards": [
                 {
                   "id": "c-py-1",
-                  "front": "Use ___ to create an immutable sequence.",
-                  "back": "tuple",
-                  "note": "tuple 不可变，可作字典键、更省内存、读取略快。"
+                  "front": "变量与动态类型",
+                  "back": "变量无需声明类型，直接赋值，类型随对象而定",
+                  "note": "x = 5 时 x 是 int；x = 'hi' 时 x 是 str。用 type(x) 查看类型。"
                 },
                 {
                   "id": "c-py-2",
-                  "front": "___ comprehension builds a list concisely.",
-                  "back": "List",
-                  "note": "列表推导式：[x for x in iterable]。"
+                  "front": "f-string 字符串格式化",
+                  "back": "f\"...{表达式}...\"，花括号内可放变量或表达式",
+                  "format": "markdown",
+                  "note": "```python\nname = 'Sam'\nprint(f'Hi {name}, {1 + 1}')  # Hi Sam, 2\n```"
                 },
                 {
                   "id": "c-py-3",
-                  "front": "Call ___ to get the length of a list.",
-                  "back": "len()",
-                  "note": "内置函数 len() 返回序列长度。",
-                  "answerKey": "len()"
+                  "front": "切片 slicing：seq[start:stop:step]",
+                  "back": "含 start、不含 stop；step 为步长，可为负",
+                  "format": "markdown",
+                  "note": "```python\ns = 'python'\ns[1:4]    # 'yth'\ns[::-1]   # 'nohtyp'（反转）\n```"
+                },
+                {
+                  "id": "c-py-4",
+                  "front": "is 与 == 的区别",
+                  "back": "== 比较值是否相等；is 比较是否为同一对象",
+                  "note": "判断 None 用 is：if x is None。不要用 is 比较普通值。"
+                },
+                {
+                  "id": "c-py-5",
+                  "front": "None 与真假值 (truthiness)",
+                  "back": "None 表“无”；空容器 / 0 / '' / None 视为 False",
+                  "note": "if not x: 可判断 x 是否为空；判断是否为 None 用 if x is None。"
                 }
               ],
               "questions": [
                 {
                   "id": "q-py-1",
                   "kpId": "kp-py-basic",
-                  "type": "short",
-                  "stem": "用一句话说明 Python 中 list 和 tuple 的核心区别。",
-                  "answer": "list 可变（mutable），tuple 不可变（immutable）。",
-                  "explanation": "list 是可变的，tuple 是不可变的。因此 tuple 可作字典键、更省内存、读取略快；list 适合需要增删改的场景。"
+                  "type": "cloze",
+                  "stem": "切片 'python'[::-1] 的结果是字符串 ___。",
+                  "answer": [
+                    "nohtyp"
+                  ],
+                  "explanation": "步长为 -1 表示反向取，整体反转字符串。"
                 },
                 {
                   "id": "q-py-2",
                   "kpId": "kp-py-basic",
-                  "type": "mcq",
-                  "stem": "下列哪个会创建一个元组（tuple）？",
-                  "options": [
-                    "[1, 2, 3]",
-                    "{1, 2, 3}",
-                    "(1, 2, 3)",
-                    "{'a': 1}"
-                  ],
-                  "answer": 2,
-                  "explanation": "圆括号 (1, 2, 3) 创建 tuple；方括号是 list，花括号视内容是 set 或 dict。"
+                  "type": "short",
+                  "stem": "用一句话说明 is 与 == 的区别。",
+                  "answer": "== 比较值是否相等，is 比较是否为同一对象。",
+                  "explanation": "判断 None 应使用 is None，而非 == None。"
                 }
               ]
             }
           ]
         },
         {
-          "id": "mod-py-run",
-          "name": "动手运行",
+          "id": "mod-py-ds",
+          "name": "数据结构",
           "knowledgePoints": [
             {
-              "id": "kp-py-run",
-              "name": "在浏览器里跑 Python",
+              "id": "kp-py-ds",
+              "name": "容器与推导式",
               "cards": [
                 {
-                  "id": "c-py-run1",
-                  "front": "用一行代码求 0–9 的平方和。",
-                  "back": "sum(x*x for x in range(10))",
-                  "lang": "python",
-                  "runnable": true,
-                  "code": "print(sum(x*x for x in range(10)))",
-                  "note": "生成器表达式 + 内置 sum，结果应为 285。"
+                  "id": "c-py-6",
+                  "front": "list 与 tuple 的区别",
+                  "back": "list 可变 []；tuple 不可变 ()",
+                  "format": "markdown",
+                  "note": "tuple 可作字典键、更省内存；list 可增删改。\n```python\nl = [1, 2]; l.append(3)\nt = (1, 2)   # 不可修改\n```"
                 },
                 {
-                  "id": "c-py-md1",
-                  "front": "list 与 tuple 有什么区别？",
-                  "back": "可变 vs 不可变",
+                  "id": "c-py-7",
+                  "front": "dict 字典：键值对",
+                  "back": "{key: value}；d[key] 取值，d.get(key, 默认) 安全取值",
                   "format": "markdown",
-                  "note": "Python 的两种序列：\n\n- **list** 可变（mutable），可增删改\n- **tuple** 不可变（immutable），可作字典键\n\n```python\nt = (1, 2, 3)   # tuple\nl = [1, 2, 3]   # list\nl.append(4)     # OK\n# t.append(4)   # TypeError\n```"
+                  "note": "```python\nd = {'a': 1}\nd['b'] = 2\nd.get('c', 0)   # 0（不存在返回默认值）\n```"
+                },
+                {
+                  "id": "c-py-8",
+                  "front": "列表推导式 (list comprehension)",
+                  "back": "[表达式 for 变量 in 可迭代 if 条件]",
+                  "format": "markdown",
+                  "note": "```python\n[x * x for x in range(5) if x % 2 == 0]\n# [0, 4, 16]\n```"
+                },
+                {
+                  "id": "c-py-9",
+                  "front": "range(start, stop, step)",
+                  "back": "生成 [start, stop) 的整数，不含 stop",
+                  "format": "markdown",
+                  "note": "```python\nlist(range(2, 8, 2))   # [2, 4, 6]\n```"
+                },
+                {
+                  "id": "c-py-10",
+                  "front": "动手：用一行求 0–9 的平方和",
+                  "back": "sum(x * x for x in range(10))",
+                  "lang": "python",
+                  "runnable": true,
+                  "code": "print(sum(x * x for x in range(10)))",
+                  "note": "生成器表达式 + 内置 sum，点「运行」结果应为 285。"
                 }
               ],
               "questions": [
                 {
-                  "id": "q-py-run1",
-                  "kpId": "kp-py-run",
-                  "type": "short",
-                  "stem": "`range(10)` 生成哪些数字？",
-                  "answer": "0 到 9（不含 10），共 10 个整数。",
-                  "explanation": "`range(stop)` 从 0 开始、步长 1、**不包含** stop。"
+                  "id": "q-py-3",
+                  "kpId": "kp-py-ds",
+                  "type": "cloze",
+                  "stem": "用内置函数 ___(my_list) 获取列表长度。",
+                  "answer": [
+                    "len"
+                  ],
+                  "explanation": "len() 返回序列或容器的元素个数。"
+                },
+                {
+                  "id": "q-py-4",
+                  "kpId": "kp-py-ds",
+                  "type": "mcq",
+                  "stem": "下列哪个会创建一个元组（tuple）？",
+                  "options": [
+                    "[1, 2]",
+                    "{1, 2}",
+                    "(1, 2)",
+                    "{1: 2}"
+                  ],
+                  "answer": 2,
+                  "explanation": "圆括号创建 tuple；[] 是 list，{} 视内容是 set 或 dict。"
+                },
+                {
+                  "id": "q-py-5",
+                  "kpId": "kp-py-ds",
+                  "type": "mcq",
+                  "stem": "[x * 2 for x in range(3)] 的结果是？",
+                  "options": [
+                    "[0, 1, 2]",
+                    "[0, 2, 4]",
+                    "[2, 4, 6]",
+                    "[0, 2, 4, 6]"
+                  ],
+                  "answer": 1,
+                  "explanation": "range(3) 产生 0, 1, 2；各乘 2 得 [0, 2, 4]。"
                 }
               ]
             }
@@ -274,56 +485,150 @@
       "name": "PyTorch 语法",
       "modules": [
         {
-          "id": "mod-pt-train",
-          "name": "训练循环",
+          "id": "mod-pt-tensor",
+          "name": "张量与求导",
           "knowledgePoints": [
             {
-              "id": "kp-pt-train",
-              "name": "梯度与反向传播",
+              "id": "kp-pt-tensor",
+              "name": "张量与自动求导",
               "cards": [
                 {
                   "id": "c-pt-1",
-                  "front": "optimizer.___   # 梯度清零",
-                  "back": "zero_grad()",
-                  "note": "每个训练步开始前清空梯度，否则梯度会在反向传播时累加。",
-                  "answerKey": "zero_grad()"
+                  "front": "创建张量",
+                  "back": "torch.tensor(data) / torch.zeros / torch.ones / torch.randn",
+                  "format": "markdown",
+                  "note": "```python\nimport torch\nx = torch.tensor([1.0, 2.0])\ntorch.zeros(2, 3)\n```"
                 },
                 {
                   "id": "c-pt-2",
-                  "front": "loss.___ computes gradients via autograd.",
-                  "back": "backward()",
-                  "note": "反向传播，自动求导计算各参数梯度。",
-                  "answerKey": "backward()"
+                  "front": "张量的 shape 与 dtype",
+                  "back": "x.shape 看形状，x.dtype 看数据类型",
+                  "format": "markdown",
+                  "note": "```python\nx = torch.randn(2, 3)\nx.shape   # torch.Size([2, 3])\nx.dtype   # torch.float32\n```"
                 },
                 {
                   "id": "c-pt-3",
-                  "front": "Wrap eval code in torch.___ to disable grad.",
-                  "back": "no_grad()",
-                  "note": "推理时关闭梯度跟踪，省显存、提速。"
+                  "front": "自动求导：requires_grad",
+                  "back": "设 requires_grad=True 后，PyTorch 记录运算以便反向求导",
+                  "format": "markdown",
+                  "note": "```python\nx = torch.tensor(2.0, requires_grad=True)\ny = x ** 2\ny.backward()\nx.grad   # tensor(4.)\n```"
+                },
+                {
+                  "id": "c-pt-4",
+                  "front": "loss.backward()：反向传播",
+                  "back": "对标量 loss 反向传播，自动计算各参数的 .grad",
+                  "note": "只能对标量调用 backward；非标量需传入 gradient 参数。"
+                },
+                {
+                  "id": "c-pt-5",
+                  "front": "optimizer.zero_grad()",
+                  "back": "每个训练步反向传播前清空梯度，否则梯度会累加",
+                  "note": "PyTorch 默认累加梯度，所以每步先 zero_grad()，再 backward()。"
                 }
               ],
               "questions": [
                 {
                   "id": "q-pt-1",
-                  "kpId": "kp-pt-train",
-                  "type": "short",
-                  "stem": "optimizer.zero_grad() 的作用是什么？",
-                  "answer": "在每个训练步反向传播前清空上一步累积的梯度。",
-                  "explanation": "PyTorch 默认会累加梯度，因此每步需先 zero_grad()，否则梯度叠加会导致参数更新错误。"
+                  "kpId": "kp-pt-tensor",
+                  "type": "cloze",
+                  "stem": "查看张量形状用属性 x.___。",
+                  "answer": [
+                    "shape"
+                  ],
+                  "explanation": "x.shape 返回 torch.Size，描述各维度大小。"
                 },
                 {
                   "id": "q-pt-2",
+                  "kpId": "kp-pt-tensor",
+                  "type": "cloze",
+                  "stem": "每个训练步反向传播前要调用 optimizer.___() 清空梯度。",
+                  "answer": [
+                    "zero_grad"
+                  ],
+                  "explanation": "PyTorch 梯度默认累加，每步需先 zero_grad() 清空。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mod-pt-train",
+          "name": "训练循环",
+          "knowledgePoints": [
+            {
+              "id": "kp-pt-train",
+              "name": "模型与训练",
+              "cards": [
+                {
+                  "id": "c-pt-6",
+                  "front": "optimizer.step()",
+                  "back": "用已计算的梯度更新模型参数（执行一步优化）",
+                  "note": "顺序：zero_grad() → 前向 → loss → backward() → step()。"
+                },
+                {
+                  "id": "c-pt-7",
+                  "front": "nn.Module 与 forward",
+                  "back": "自定义模型继承 nn.Module，在 forward 里定义前向计算",
+                  "format": "markdown",
+                  "note": "```python\nclass Net(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.fc = nn.Linear(10, 2)\n    def forward(self, x):\n        return self.fc(x)\n```"
+                },
+                {
+                  "id": "c-pt-8",
+                  "front": "标准训练循环骨架",
+                  "back": "zero_grad → 前向 → 算 loss → backward → step",
+                  "format": "markdown",
+                  "note": "```python\nfor x, y in loader:\n    optimizer.zero_grad()\n    out = model(x)\n    loss = criterion(out, y)\n    loss.backward()\n    optimizer.step()\n```"
+                },
+                {
+                  "id": "c-pt-9",
+                  "front": "设备搬移：.to(device)",
+                  "back": "model.to(device)、x.to(device)；模型与数据须同一设备",
+                  "format": "markdown",
+                  "note": "```python\ndevice = 'cuda' if torch.cuda.is_available() else 'cpu'\nmodel.to(device)\n```"
+                },
+                {
+                  "id": "c-pt-10",
+                  "front": "推理：torch.no_grad() 与 model.eval()",
+                  "back": "no_grad() 关闭梯度跟踪省显存；eval() 切换 BN/Dropout 到评估模式",
+                  "note": "推理时同时使用：model.eval() 配合 with torch.no_grad():。"
+                }
+              ],
+              "questions": [
+                {
+                  "id": "q-pt-3",
                   "kpId": "kp-pt-train",
                   "type": "mcq",
-                  "stem": "下面哪一步用于反向传播计算梯度？",
+                  "stem": "哪一步用计算好的梯度更新模型参数？",
                   "options": [
                     "loss.backward()",
                     "optimizer.step()",
-                    "model.eval()",
-                    "loss.item()"
+                    "optimizer.zero_grad()",
+                    "model.eval()"
+                  ],
+                  "answer": 1,
+                  "explanation": "optimizer.step() 执行参数更新；backward() 只计算梯度。"
+                },
+                {
+                  "id": "q-pt-4",
+                  "kpId": "kp-pt-train",
+                  "type": "short",
+                  "stem": "标准训练循环的五个步骤按顺序是什么？",
+                  "answer": "zero_grad → 前向 → 算 loss → backward → step。",
+                  "explanation": "先清梯度，前向得输出，算损失，反向求梯度，最后更新参数。"
+                },
+                {
+                  "id": "q-pt-5",
+                  "kpId": "kp-pt-train",
+                  "type": "mcq",
+                  "stem": "推理时为省显存且关闭梯度跟踪，应使用？",
+                  "options": [
+                    "torch.no_grad()",
+                    "loss.backward()",
+                    "requires_grad=True",
+                    "optimizer.step()"
                   ],
                   "answer": 0,
-                  "explanation": "loss.backward() 触发 autograd 反向传播；optimizer.step() 用计算好的梯度更新参数。"
+                  "explanation": "with torch.no_grad(): 关闭梯度跟踪，通常配合 model.eval()。"
                 }
               ]
             }
@@ -339,7 +644,7 @@
               "cards": [
                 {
                   "id": "c-pt-img1",
-                  "front": "回忆这个线性层的输入/输出维度。",
+                  "front": "回忆这个 MNIST 线性层的输入 / 输出维度",
                   "back": "nn.Linear(784, 10)",
                   "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTcwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxNzAiIGZpbGw9IiNmNGY2ZjgiLz4KPHJlY3QgeD0iMTgiIHk9IjU1IiB3aWR0aD0iOTYiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iI2RiZTZmYiIgc3Ryb2tlPSIjMmY2ZmUwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjYiIHk9IjgyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFmMjczMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L6T5YWlPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMTA2IiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmY2ZmUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj43ODQ8L3RleHQ+CjxyZWN0IHg9IjE1MiIgeT0iNTUiIHdpZHRoPSI5NiIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM5YmI0ZDgiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIyMDAiIHk9IjkyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjE1IiBmaWxsPSIjMWYyNzMzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5ubi5MaW5lYXI8L3RleHQ+CjxyZWN0IHg9IjI4NiIgeT0iNTUiIHdpZHRoPSI5NiIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjZGJlNmZiIiBzdHJva2U9IiMyZjZmZTAiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIzMzQiIHk9IjgyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzFmMjczMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L6T5Ye6PC90ZXh0Pgo8dGV4dCB4PSIzMzQiIHk9IjEwNiIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJmNmZlMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTA8L3RleHQ+CjxwYXRoIGQ9Ik0xMTggODcgSDE0OCIgc3Ryb2tlPSIjN2E4YWEwIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTI1MiA4NyBIMjgyIiBzdHJva2U9IiM3YThhYTAiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4=",
                   "masks": [
@@ -356,7 +661,7 @@
                       "h": 22
                     }
                   ],
-                  "note": "MNIST 全连接：输入 784（28×28 展平）→ 输出 10（类别数）。"
+                  "note": "输入 784（28×28 展平）→ 输出 10（类别数）。点击卡片揭示被遮住的维度。"
                 }
               ],
               "questions": []

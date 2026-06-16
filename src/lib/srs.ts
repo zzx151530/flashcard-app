@@ -62,16 +62,24 @@ export function newStoredCard(now = new Date()): StoredCard {
   return serialize(createEmptyCard(now))
 }
 
-/** 复习一张：取 StoredCard（无则 createEmptyCard）→ next → 返回新 StoredCard + rating 数值 */
+/** 按 Rating 数值复习一张：取 StoredCard（无则 createEmptyCard）→ next → 新 StoredCard + rating */
+export function applyRatingValue(
+  stored: StoredCard | undefined,
+  rating: number,
+  now = new Date(),
+): { stored: StoredCard; rating: number } {
+  const card = stored ? deserialize(stored) : createEmptyCard(now)
+  const { card: next } = scheduler.next(card, now, rating as Grade)
+  return { stored: serialize(next), rating }
+}
+
+/** 按手势复习一张（手势→Rating 映射） */
 export function applyRating(
   stored: StoredCard | undefined,
   gesture: Gesture,
   now = new Date(),
 ): { stored: StoredCard; rating: number } {
-  const card = stored ? deserialize(stored) : createEmptyCard(now)
-  const rating = GESTURE_RATING[gesture]
-  const { card: next } = scheduler.next(card, now, rating as Grade)
-  return { stored: serialize(next), rating }
+  return applyRatingValue(stored, GESTURE_RATING[gesture], now)
 }
 
 export function isDue(s: StoredCard, now = new Date()): boolean {

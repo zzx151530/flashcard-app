@@ -1,4 +1,4 @@
-import sys, re, time
+import sys, re
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:5173"
@@ -15,15 +15,8 @@ def remaining(page):
     return int(m.group(1)) if m else -1
 
 def card_center(page):
-    b = page.locator(".touch-none").first.bounding_box()
+    b = page.locator(".cursor-grab").first.bounding_box()
     return b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
-
-def flip(page):
-    cx, cy = card_center(page)
-    page.mouse.click(cx, cy)
-    # 等翻面动画完成：背面评分图例出现
-    page.get_by_text("拖动卡片评分").first.wait_for(state="visible", timeout=3000)
-    page.wait_for_timeout(150)
 
 def drag(page, dx, dy, steps=16):
     cx, cy = card_center(page)
@@ -35,10 +28,9 @@ def drag(page, dx, dy, steps=16):
     page.mouse.up()
     page.wait_for_timeout(550)
 
-def drag_and_wait(page, dx, dy):
+def swipe_and_wait(page, dx):
     r0 = remaining(page)
-    drag(page, dx, dy)
-    # 轮询等待推进
+    drag(page, dx, 0)
     for _ in range(12):
         if remaining(page) == r0 - 1:
             break
@@ -58,23 +50,24 @@ with sync_playwright() as p:
     check("主页显示四个学科", page.get_by_text("英语语法").count() and page.get_by_text("PyTorch 语法").count())
     check("主页显示开始今日复习", page.get_by_text("开始今日复习").count() > 0)
 
-    # ---------- 复习：翻面前不可评分 ----------
+    # ---------- 复习：无翻面，仅左右滑 ----------
     page.get_by_text("开始今日复习").click()
     page.wait_for_timeout(700)
-    before = remaining(page)
-    drag(page, 150, 0)  # 未翻面就右拖（距离 >阈值110 但在视口内）
-    after = remaining(page)
-    check("翻面前拖动不评分（剩余不变）", before == after, f"{before}->{after}")
-    check("翻面前仍显示翻面提示", page.get_by_text("点击翻面看答案").count() > 0)
+    check("小卡直接显示知识点（无翻面提示）", page.get_by_text("点击翻面看答案").count() == 0)
+    check("显示左右评分图例", page.get_by_text("已经会了").count() > 0 and page.get_by_text("需要复习").count() > 0)
 
-    # ---------- 复习：四个方向各推进一张 ----------
-    dirs = [("右滑记住了", 170, 0), ("上滑太简单", 0, -240), ("下滑有点难", 0, 240), ("左滑重来", -170, 0)]
-    for label, dx, dy in dirs:
-        flip(page)  # 翻面
-        r0, r1 = drag_and_wait(page, dx, dy)
-        check(f"复习-{label}推进一张", r1 == r0 - 1, f"{r0}->{r1}")
+    # 右滑 = 需要复习
+    r0, r1 = swipe_and_wait(page, 180)
+    check("右滑(需复习)推进一张", r1 == r0 - 1, f"{r0}->{r1}")
+    # 左滑 = 已经会了
+    r0, r1 = swipe_and_wait(page, -180)
+    check("左滑(已会)推进一张", r1 == r0 - 1, f"{r0}->{r1}")
+    # 纵向拖动不评分（留给滚动）
+    r0 = remaining(page)
+    drag(page, 0, 240)
+    check("纵向拖动不评分", remaining(page) == r0, f"{r0}->{remaining(page)}")
 
-    # 撤销评分（回退一步）
+    # 撤销
     undo_btn = page.get_by_role("button", name="撤销")
     if undo_btn.count() > 0:
         r0 = remaining(page)
@@ -130,7 +123,6 @@ with sync_playwright() as p:
     rows = page.locator("div[role=button]").count()
     check("错题集写入了错题", rows > 0, f"{rows} 行")
 
-    # 快速标记已掌握：点第一行的勾圈
     if rows > 0:
         page.locator("button[aria-label=标记已掌握]").first.click()
         page.wait_for_timeout(400)
@@ -157,19 +149,16 @@ with sync_playwright() as p:
     # ---------- 学科开关联动 ----------
     page.goto(BASE + "/#/stats", wait_until="networkidle")
     page.wait_for_timeout(600)
-    # 关闭“英语语法”
-    page.eval_on_selector(".overflow-y-auto", "el => el.scrollTo(0, 600)")
+    page.eval_on_selector(".overflow-y-auto", "el => el.scrollTo(0, 700)")
     page.wait_for_timeout(300)
-    sw = page.get_by_role("switch").first
-    sw.click()
+    page.get_by_role("switch").first.click()
     page.wait_for_timeout(400)
     page.goto(BASE + "/", wait_until="networkidle")
     page.wait_for_timeout(500)
     check("关闭学科后主页不再显示该学科", page.get_by_text("英语语法", exact=True).count() == 0)
-    # 恢复
     page.goto(BASE + "/#/stats", wait_until="networkidle")
     page.wait_for_timeout(500)
-    page.eval_on_selector(".overflow-y-auto", "el => el.scrollTo(0, 600)")
+    page.eval_on_selector(".overflow-y-auto", "el => el.scrollTo(0, 700)")
     page.wait_for_timeout(300)
     page.get_by_role("switch").first.click()
     page.wait_for_timeout(300)
@@ -201,54 +190,38 @@ with sync_playwright() as p:
     # 收集箱：新增 + 删除
     page.goto(BASE + "/#/inbox", wait_until="networkidle")
     page.wait_for_timeout(400)
-    page.get_by_placeholder(re.compile("随手记")).fill("present perfect 用法")
+    page.get_by_placeholder(re.compile("随手记")).fill("in terms of 的用法")
     page.get_by_role("button", name="添加").click()
     page.wait_for_timeout(400)
-    added = page.get_by_text("present perfect 用法").count() > 0
+    added = page.get_by_text("in terms of 的用法").count() > 0
     page.get_by_role("button", name="删除").first.click()
     page.wait_for_timeout(400)
     emptied = page.get_by_text("还没有速记").count() > 0
     check("收集箱新增并删除", added and emptied)
 
-    # Markdown 代码块渲染（搜索 → 单卡复习 → 翻面）
+    # Markdown 代码块渲染（搜索 → 单卡复习，无翻面直接显示）
     page.goto(BASE + "/#/search", wait_until="networkidle")
     page.wait_for_timeout(400)
-    page.get_by_placeholder(re.compile("搜索")).fill("区别")
+    page.get_by_placeholder(re.compile("搜索")).fill("f-string")
     page.wait_for_timeout(500)
     md_card = page.locator("button:has-text('卡片')").first
     if md_card.count() > 0:
         md_card.click()
-        page.wait_for_timeout(600)
-        flip(page)
-        page.wait_for_timeout(400)
-        check("Markdown 卡渲染代码块", page.get_by_text("TypeError").count() > 0)
+        page.wait_for_timeout(700)
+        check("Markdown 卡渲染代码块", page.locator("pre").count() > 0)
 
-    # 图像遮挡卡
+    # 图像遮挡卡（无翻面，直接显示图片）
     page.goto(BASE + "/#/search", wait_until="networkidle")
     page.wait_for_timeout(400)
-    page.get_by_placeholder(re.compile("搜索")).fill("维度")
+    page.get_by_placeholder(re.compile("搜索")).fill("MNIST")
     page.wait_for_timeout(500)
     img_card = page.locator("button:has-text('卡片')").first
     if img_card.count() > 0:
         img_card.click()
-        page.wait_for_timeout(600)
+        page.wait_for_timeout(700)
         check("图像遮挡卡显示图片", page.locator("img").count() > 0)
 
-    # 写出来模式
-    page.goto(BASE + "/#/stats", wait_until="networkidle")
-    page.wait_for_timeout(500)
-    page.get_by_role("switch").nth(4).click()  # 第 5 个开关 = 写出来
-    page.wait_for_timeout(300)
-    page.goto(BASE + "/#/review", wait_until="networkidle")
-    page.wait_for_timeout(600)
-    check("写出来模式显示输入框", page.get_by_placeholder("写出答案…").count() > 0)
-    # 关回去，避免影响后续
-    page.goto(BASE + "/#/stats", wait_until="networkidle")
-    page.wait_for_timeout(400)
-    page.get_by_role("switch").nth(4).click()
-    page.wait_for_timeout(300)
-
-    # 复习错题：先经刷题制造一条到期错题（前面批量删除已清空）
+    # 复习错题：先经刷题制造一条到期错题
     page.goto(BASE + "/#/quiz", wait_until="networkidle")
     page.wait_for_timeout(500)
     answer_current_wrong()
@@ -263,7 +236,7 @@ with sync_playwright() as p:
     else:
         check("错题复习进入会话", False, "未出现复习错题入口")
 
-    # Pyodide 运行（best-effort，联网懒加载）
+    # Pyodide 运行（无翻面，直接显示运行按钮；best-effort 联网懒加载）
     try:
         page.goto(BASE + "/#/search", wait_until="networkidle")
         page.wait_for_timeout(400)
@@ -272,9 +245,7 @@ with sync_playwright() as p:
         rc = page.locator("button:has-text('卡片')").first
         if rc.count() > 0:
             rc.click()
-            page.wait_for_timeout(600)
-            flip(page)
-            page.wait_for_timeout(400)
+            page.wait_for_timeout(700)
             page.get_by_role("button", name=re.compile("运行")).click()
             page.wait_for_selector("text=285", timeout=90000)
             check("Pyodide 运行 Python 得到 285", page.get_by_text("285").count() > 0)

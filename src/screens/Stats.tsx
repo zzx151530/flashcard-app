@@ -240,25 +240,6 @@ export default function Stats() {
           </div>
         </section>
 
-        {/* 作答模式 */}
-        <section className="flex flex-col gap-[9px]">
-          <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-text3">
-            作答模式
-          </span>
-          <div className="flex items-center justify-between rounded-lg border border-border bg-surface px-4 py-[14px]">
-            <div className="flex flex-col gap-[2px]">
-              <span className="text-[15px] font-semibold text-text1">写出来再比对</span>
-              <span className="text-[12px] text-text3">
-                有参考答案的卡先输入再翻面（其余仍为翻面卡）
-              </span>
-            </div>
-            <Switch
-              on={!!settings.writeMode}
-              onClick={() => void saveSettings({ writeMode: !settings.writeMode })}
-            />
-          </div>
-        </section>
-
         {/* 同步与数据 */}
         <section className="flex flex-col gap-[9px]">
           <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-text3">

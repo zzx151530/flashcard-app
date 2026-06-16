@@ -1,8 +1,8 @@
 import { create } from 'zustand'
-import type { Content, Gesture, InboxItem, Progress, Settings, StoredCard } from '../types'
+import type { Content, InboxItem, Progress, Settings, StoredCard } from '../types'
 import { emptyProgress, emptySettings, WRONG_RESOLVE_STREAK } from '../types'
 import { buildIndex, type ContentIndex } from '../lib/content'
-import { applyRating, gradeStored, newStoredCard } from '../lib/srs'
+import { applyRatingValue, gradeStored, newStoredCard } from '../lib/srs'
 import { dbGetSettings, dbSetSettings, dbSetProgress, dbSetInbox } from '../lib/db'
 import {
   isConfigured,
@@ -39,7 +39,7 @@ interface AppState {
   lastReview: UndoEntry | null
 
   bootstrap: () => Promise<void>
-  reviewCard: (cardId: string, gesture: Gesture) => void
+  reviewCard: (cardId: string, rating: number) => void
   undoReview: () => string | null
   clearUndo: () => void
   recordWrong: (questionId: string, myAnswer: string) => void
@@ -118,11 +118,11 @@ export const useStore = create<AppState>((set, get) => {
       }
     },
 
-    reviewCard: (cardId, gesture) => {
+    reviewCard: (cardId, ratingValue) => {
       const { progress } = get()
       const now = new Date()
       const prev = progress.cards[cardId]
-      const { stored, rating } = applyRating(prev, gesture, now)
+      const { stored, rating } = applyRatingValue(prev, ratingValue, now)
       const reviewedAt = now.toISOString()
       const next: Progress = {
         ...progress,
